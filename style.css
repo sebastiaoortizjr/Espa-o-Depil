@@ -263,9 +263,11 @@ a:focus-visible,
   line-height: 1.05;
   letter-spacing: -.03em;
 }
-.hero-title small {
-  display: block;
-  margin-top: 10px;
+/* frase de apresentação da Kelly: fora do h1 para não herdar o
+   max-width: 24ch do título (no mobile isso espremia a frase numa
+   coluna estreita, uma palavra por linha) */
+.hero-sub {
+  margin: -10px 0 0;
   color: var(--ink);
   font-size: clamp(15px, 1.6vw, 19px);
   font-weight: 400;
@@ -977,10 +979,10 @@ main::after {
 
   .hero { --hero-pad-x: 16px; padding: 14px 16px 36px; }
   /* título duplicado no mobile: o nome "Espaço Depil" já está no
-     cabeçalho, então o título grande do hero some e fica só a linha
-     da Kelly ("eu sou a Kelly Isabel...") */
-  .hero-title-main { display: none; }
-  .hero-title small { margin-top: 0; }
+     cabeçalho, então o h1 grande some por inteiro e a frase da Kelly
+     ocupa a largura cheia do hero, em poucas linhas legíveis */
+  .hero-title { display: none; }
+  .hero-sub { margin-top: 0; align-self: stretch; }
   /* foto um pouco menor no celular, para não ocupar tanta tela */
   .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
