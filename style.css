@@ -263,15 +263,23 @@ a:focus-visible,
   line-height: 1.05;
   letter-spacing: -.03em;
 }
-/* frase de apresentação da Kelly em vidro, no canto inferior direito
-   da foto: etiqueta sobre a imagem, por cima do retrato (ou da foto
-   real quando ela entrar no lugar do espaço reservado) */
-.hero-sub {
+/* o card de vidro é irmão do retrato (não filho): assim ele pode ficar
+   encostado no canto inferior direito da foto sem ser cortado pela
+   borda arredondada do retrato, que tem overflow escondido */
+.portrait-wrap {
+  position: relative;
+  flex: none;
+}
+
+/* frase de apresentação da Kelly em vidro, encostada no canto inferior
+   direito da foto: etiqueta sobre a imagem, por cima do retrato (ou da
+   foto real quando ela entrar no lugar do espaço reservado) */
+.hero-glass {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  right: 0;
+  bottom: 0;
   z-index: 2;
-  max-width: 82%;
+  max-width: 86%;
   margin: 0;
   padding: 10px 14px;
   border: 1px solid rgb(255 255 255 / .55);
@@ -288,6 +296,10 @@ a:focus-visible,
   line-height: 1.35;
   letter-spacing: 0;
   text-align: left;
+}
+.hero-glass strong {
+  display: block;
+  font-weight: 700;
 }
 
 .hero-blob {
@@ -1008,7 +1020,8 @@ main::after {
      cabeçalho, então o h1 grande some por inteiro e a frase da Kelly
      ocupa a largura cheia do hero, em poucas linhas legíveis */
   .hero-title { display: none; }
-  .hero-sub { right: 8px; bottom: 8px; padding: 8px 12px; }
+  /* card de vidro encostado no canto inferior direito da foto */
+  .hero-glass { right: 0; bottom: 0; padding: 8px 12px; }
   /* foto um pouco menor no celular, para não ocupar tanta tela */
   .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
@@ -1029,7 +1042,9 @@ main::after {
 
   .procedure-track { --n: 1; --gap: 14px; }
 
-  .chips { gap: 10px; }
+  /* chips de pacotes lado a lado no celular, na mesma linha */
+  .chips { flex-wrap: nowrap; gap: 10px; }
+  .chip { flex: 1 1 0; min-width: 0; text-align: center; }
 
   .page-branch-right { top: -76px; right: -12px; width: 72px; }
   .procedure-photo { padding: 8px 10px 112px; }
@@ -1104,7 +1119,7 @@ main::after {
   .glass-btn svg { width: 16px; height: 16px; }
 
   .packages-text { font-size: 14px; }
-  .chip { padding: 8px 14px; font-size: 13px; }
+  .chip { padding: 8px 10px; font-size: 12px; }
 
   .carousel-controls { margin-top: 0; }
   .carousel-arrow { width: 36px; height: 36px; }
@@ -1125,6 +1140,9 @@ main::after {
   .brand-name small { display: none; }
   .footer-social { flex-direction: column; }
   .footer-divider { display: none; }
+  /* pacotes continuam lado a lado até em telas bem estreitas */
+  .chips { flex-wrap: nowrap; gap: 8px; }
+  .chip { padding: 7px 8px; font-size: 11px; }
 }
 
 /* Sem bloco de "prefers-reduced-motion" de propósito: a pedido da dona
