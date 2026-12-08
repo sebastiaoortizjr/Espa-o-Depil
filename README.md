@@ -22,7 +22,7 @@ espaco-depil/
 ├── ramas-procedimentos.svg     # Moldura botânica dos cards de procedimentos
 ├── fonts/
 │   └── inter-latin-wght-normal.woff2
-├── imagens/                    # Imagens dos procedimentos (a adicionar)
+├── imagens/                    # Imagens dos 8 procedimentos (JPG, uma por card)
 ├── LEIA-ME.txt                 # Instruções originais do projeto
 └── README.md
 ```
@@ -58,7 +58,7 @@ O texto da seção Pacotes (`index.html`, `id="pacotes"`) precisa de revisão an
 1. **WhatsApp:** em `script.js`, preencher `WHATSAPP_NUMBER` com 55 + DDD + número (só números). Vale para todos os botões.
 2. **Instagram:** trocar `https://instagram.com/` pelo perfil da cliente.
 3. **Foto da Kelly:** trocar o texto “Imagem da pessoa” pela tag `<img>` indicada no comentário do HTML.
-4. **Imagens dos procedimentos:** colocar em `imagens/`, proporção 4:5 (~640×800 px), WebP até ~80 KB cada. Ver o comentário no `index.html`.
+4. **Procedimentos:** cada card usa a imagem enviada pelo cliente mostrando a área depilada (em `imagens/`, uma por procedimento) — sem foto real, por ser epilação.
 5. **Revisar** as descrições dos procedimentos e o texto da seção Pacotes.
 
 ## Velocidade das animações
@@ -67,11 +67,9 @@ O texto da seção Pacotes (`index.html`, `id="pacotes"`) precisa de revisão an
 - `script.js` (`NAV_SPRING`): velocidade da bolha do menu. Quanto menor o `omega`, mais lento ela desliza. `zeta` 1 = sem balanço; menor que 1 = balança um pouco no final.
 - `script.js` (`animateValue`): duração da rolagem entre seções e do carrossel.
 
-## Nome do procedimento: embaixo ou no topo
+## Nome do procedimento
 
-Padrão do site: o nome fica **embaixo, sobre a sombra**, junto da descrição e do valor.
-
-Para colocá-lo no **topo da imagem**, adicione a classe `title-top` em `<div class="procedure-track">` no `index.html`.
+O nome fica **embaixo, sobre a sombra**, em destaque, junto da descrição e do preço — é a única opção do site.
 
 ## Segurança ao publicar
 
