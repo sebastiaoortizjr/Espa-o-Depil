@@ -263,25 +263,15 @@ a:focus-visible,
   line-height: 1.05;
   letter-spacing: -.03em;
 }
-/* o card de vidro é irmão do retrato (não filho): assim ele pode ficar
-   encostado no canto inferior direito da foto sem ser cortado pela
-   borda arredondada do retrato, que tem overflow escondido */
-.portrait-wrap {
-  position: relative;
-  flex: none;
-}
-
-/* frase de apresentação da Kelly em vidro, encostada no canto inferior
-   direito da foto: etiqueta sobre a imagem, por cima do retrato (ou da
-   foto real quando ela entrar no lugar do espaço reservado) */
+/* frase de apresentação da Kelly em vidro, AO LADO da foto (como no
+   site da Thais) — nunca por cima dela: o card é um item do
+   hero-figure, ao lado do retrato no desktop e abaixo dele no celular */
 .hero-glass {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  max-width: 86%;
+  flex: none;
+  align-self: flex-end;
+  max-width: 320px;
   margin: 0;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border: 1px solid rgb(255 255 255 / .55);
   border-radius: 16px;
   background: linear-gradient(135deg, rgb(255 255 255 / .52), rgb(255 255 255 / .18) 52%, rgb(145 165 140 / .38));
@@ -470,6 +460,10 @@ main::after {
 }
 .care-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .care-toggle:active { transform: scale(.98); }
+/* só o botão de Pós-epilação: o texto não pode quebrar — "a sessão"
+   descia para a linha de baixo ao clicar (o texto tem 244px a 15px e o
+   botão só tem ~212px livres num celular de 360px) */
+#care-btn-pos span { white-space: nowrap; }
 
 .care-panels .care-card {
   min-height: 0;
@@ -1020,8 +1014,10 @@ main::after {
      cabeçalho, então o h1 grande some por inteiro e a frase da Kelly
      ocupa a largura cheia do hero, em poucas linhas legíveis */
   .hero-title { display: none; }
-  /* card de vidro encostado no canto inferior direito da foto */
-  .hero-glass { right: 0; bottom: 0; padding: 8px 12px; }
+  /* no celular o card vai para baixo da foto, em largura cheia,
+     sem cobrir o retrato */
+  .hero-figure { flex-wrap: wrap; }
+  .hero-glass { flex: 1 1 100%; max-width: none; align-self: stretch; padding: 10px 14px; }
   /* foto um pouco menor no celular, para não ocupar tanta tela */
   .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
@@ -1037,6 +1033,10 @@ main::after {
   }
 
   .care-actions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  /* só o botão de Pós-epilação: fonte e respiro menores no celular para o
+     texto inteiro ("Pós-epilação — depois da sessão", 220px a 13.5px)
+     caber numa linha dentro dos ~232px livres a 360px */
+  #care-btn-pos { padding: 14px 12px; gap: 8px; font-size: 13.5px; }
   .care-panels .care-card { margin-top: 14px; }
   .care-card { font-size: 16px; }
 
@@ -1105,6 +1105,9 @@ main::after {
 
   .care-actions { gap: 10px; }
   .care-toggle { min-height: 50px; padding: 12px 16px; font-size: 14.5px; }
+  /* só o botão de Pós-epilação: a 300px o texto (204px a 12.5px) cabe
+     nos ~212px livres; sem isso "a sessão" descia de linha */
+  #care-btn-pos { padding: 12px 12px; font-size: 12.5px; }
   .care-panels .care-card { margin-top: 10px; }
   .care-card { padding: 12px; border-radius: 14px; font-size: 14px; }
 
@@ -1138,6 +1141,9 @@ main::after {
 
 @media (max-width: 280px) {
   .brand-name small { display: none; }
+  /* só o botão de Pós-epilação: a 280px o texto (196px a 12px) cabe
+     nos ~202px livres, sem quebrar "a sessão" para baixo */
+  #care-btn-pos { font-size: 12px; padding: 10px 8px; gap: 6px; }
   .footer-social { flex-direction: column; }
   .footer-divider { display: none; }
   /* pacotes continuam lado a lado até em telas bem estreitas */
