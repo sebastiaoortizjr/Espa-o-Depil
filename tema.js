@@ -3,8 +3,9 @@
 // (o script principal, script.js, cuida do botão e de salvar a escolha)
 (function () {
   try {
-    if (localStorage.getItem("espaco-depil-tema") === "escuro") {
-      document.documentElement.setAttribute("data-tema", "escuro");
-    }
-  } catch (e) {}
+    var t = localStorage.getItem("kelly-tema");
+    document.documentElement.setAttribute("data-tema", t === "escuro" ? "escuro" : "claro");
+  } catch (e) {
+    document.documentElement.setAttribute("data-tema", "claro");
+  }
 })();

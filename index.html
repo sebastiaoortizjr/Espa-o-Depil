@@ -3,58 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#f4f1e6">
+  <meta name="theme-color" id="metaThemeColor" content="#f4f1e6">
   <meta name="description" content="Espaço Depil — eu sou a Kelly Isabel e te recebo para cuidar da sua pele com uma epilação feita com carinho.">
   <title>Espaço Depil | Kelly Isabel</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <script src="tema.js"></script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
+  
 </head>
 <body>
-<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
+  <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
   </svg>
   <a class="skip-link" href="#cuidados">Ir para o conteúdo</a>
-
-  <header class="site-header" id="inicio">
-    <a class="brand" href="#inicio" aria-label="Espaço Depil — início">
-      <span class="brand-name">Espaço Depil<small>Sou a Kelly Isabel, sua epiladora</small></span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Navegação principal">
-      <a href="#inicio">Início</a>
-      <a href="#cuidados">Cuidados</a>
-      <a href="#procedimentos">Serviços</a>
-      <a href="#contato">Contato</a>
-    </nav>
-
-    <div class="header-actions">
-      <button class="tema-toggle" id="temaToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-      </button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-      </button>
-    </div>
-
-    <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel" hidden>
-      <a href="#inicio">Início</a>
-      <a href="#cuidados">Cuidados</a>
-      <a href="#procedimentos">Serviços</a>
-      <a href="#contato">Contato</a>
-    </nav>
-  </header>
 
   <div class="top">
     <div class="section-leaves" aria-hidden="true">
       <span class="wind-leaf" style="--top:20%;--size:20px;--dur:19s;--delay:-6s;--op:0.5;--from:6%;--to:82%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
       <span class="wind-leaf" style="--top:66%;--size:15px;--dur:23s;--delay:-13s;--op:0.45;--from:78%;--to:10%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+      <span class="wind-leaf leaf-mobile" style="--top:38%;--size:16px;--dur:17s;--delay:-3s;--op:0.55;--from:12%;--to:74%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+      <span class="wind-leaf leaf-mobile" style="--top:84%;--size:19px;--dur:21s;--delay:-10s;--op:0.5;--from:70%;--to:16%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
       <span class="wind-leaf leaf-wide" style="--top:42%;--size:17px;--dur:25s;--delay:-18s;--op:0.5;--from:88%;--to:34%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+      <span class="wind-leaf leaf-wide" style="--top:12%;--size:15px;--dur:27s;--delay:-9s;--op:0.45;--from:20%;--to:70%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+      <span class="wind-leaf leaf-wide" style="--top:74%;--size:21px;--dur:24s;--delay:-15s;--op:0.4;--from:66%;--to:14%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
     </div>
-    
+    <header class="site-header" id="inicio">
+      <a class="brand" href="#inicio" aria-label="Espaço Depil — início">
+        <span class="brand-name">Espaço Depil<small>Sou a Kelly Isabel, sua epiladora</small></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#procedimentos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel" hidden>
+        <a href="#inicio">Início</a>
+        <a href="#cuidados">Cuidados</a>
+        <a href="#procedimentos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </header>
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-blob" aria-hidden="true">
@@ -85,11 +89,9 @@
       <g transform="translate(133.9 19.6) rotate(-54.8)" fill-opacity="0.81"><path d="M0 0C2.6 -4.0 9.4 -3.1 14.3 2.0C10.0 3.3 3.1 2.6 0 0Z"/><path class="vein" d="M0 0Q7.1 0.8 12.5 1.7"/></g>
     </g>
   </svg>
-        <span class="wind-leaf leaf-mobile" style="--top:45%;--size:20px;--dur:24s;--delay:-8s;--op:0.55;--from:30%;--to:60%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:85%;--size:15px;--dur:19s;--delay:-15s;--op:0.5;--from:55%;--to:25%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
       </div>
 
-      <h1 class="hero-title" id="hero-title">Espaço Depil</h1>
+      <h1 class="hero-title" id="hero-title"><span class="hero-name">Espaço Depil</span></h1>
 
       <div class="hero-figure">
         <svg class="hero-branch" viewBox="0 0 60 200" fill="none" aria-hidden="true" focusable="false">
@@ -117,11 +119,11 @@
       <g transform="translate(14.2 68.8) rotate(-103.5)" fill-opacity="0.81"><path d="M0 0C1.6 -2.7 6.0 -2.6 9.1 -0.3C6.4 1.8 2.0 1.8 0 0Z"/><path class="vein" d="M0 0Q4.6 -0.1 8.0 -0.2"/></g>
     </g>
   </svg>
-        <div class="portrait-frame">
-          <div class="portrait"><img src="imagens/kelly-isabel.webp" alt="Kelly Isabel, epiladora, de jaleco branco segurando uma espátula com cera" width="290" height="337" fetchpriority="high" decoding="async"></div>
-          <div class="portrait-frame-art" aria-hidden="true"></div>
+        <div class="portrait-wrap">
+          <div class="portrait"><img src="imagens/kelly-isabel.webp" alt="Kelly Isabel, epiladora, de jaleco branco segurando uma espátula com cera" width="580" height="791"></div>
+          <img class="portrait-frame" src="imagens/borda-kelly.webp" alt="" width="736" height="1104" aria-hidden="true">
         </div>
-        <div class="hero-glass"><h2>Sou a Kelly Isabel, sua epiladora</h2><p>eu cuido da sua epilação com carinho</p></div>
+        <div class="hero-glass"><h2 class="hero-subtitle">Sou a Kelly Isabel, sua epiladora</h2><span>eu cuido da sua epilação com carinho</span></div>
       </div>
     </section>
   </div>
@@ -131,12 +133,14 @@
       <div class="section-leaves" aria-hidden="true">
         <span class="wind-leaf" style="--top:14%;--size:22px;--dur:21s;--delay:-4s;--op:0.5;--from:8%;--to:80%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
         <span class="wind-leaf" style="--top:72%;--size:14px;--dur:26s;--delay:-17s;--op:0.4;--from:84%;--to:14%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:40%;--size:21px;--dur:23s;--delay:-10s;--op:0.55;--from:60%;--to:20%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:88%;--size:17px;--dur:26s;--delay:-5s;--op:0.5;--from:15%;--to:70%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-mobile" style="--top:38%;--size:17px;--dur:18s;--delay:-7s;--op:0.55;--from:16%;--to:78%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-mobile" style="--top:56%;--size:13px;--dur:24s;--delay:-15s;--op:0.5;--from:76%;--to:22%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-wide" style="--top:26%;--size:15px;--dur:23s;--delay:-6s;--op:0.45;--from:24%;--to:76%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-wide" style="--top:84%;--size:18px;--dur:28s;--delay:-19s;--op:0.4;--from:72%;--to:26%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
       </div>
       <h2 id="cuidados-titulo">Cuidados</h2>
       <div class="care-actions" role="group" aria-label="Escolha qual cuidado você quer ver">
-        <button class="care-toggle is-destaque" type="button" id="care-btn-pre" aria-expanded="false" aria-controls="care-pre">
+        <button class="care-toggle destaque" type="button" id="care-btn-pre" aria-expanded="false" aria-controls="care-pre">
           <span>Pré-epilação — antes da sessão</span>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
         </button>
@@ -171,8 +175,10 @@
       <div class="section-leaves" aria-hidden="true">
         <span class="wind-leaf" style="--top:8%;--size:18px;--dur:24s;--delay:-9s;--op:0.5;--from:70%;--to:8%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
         <span class="wind-leaf" style="--top:88%;--size:16px;--dur:20s;--delay:-2s;--op:0.45;--from:5%;--to:76%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:35%;--size:22px;--dur:21s;--delay:-12s;--op:0.6;--from:20%;--to:75%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:78%;--size:14px;--dur:25s;--delay:-19s;--op:0.45;--from:75%;--to:30%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-mobile" style="--top:30%;--size:15px;--dur:19s;--delay:-5s;--op:0.55;--from:20%;--to:72%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-mobile" style="--top:58%;--size:18px;--dur:23s;--delay:-12s;--op:0.5;--from:82%;--to:12%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-wide" style="--top:20%;--size:14px;--dur:22s;--delay:-8s;--op:0.45;--from:30%;--to:68%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-wide" style="--top:70%;--size:17px;--dur:26s;--delay:-14s;--op:0.4;--from:64%;--to:18%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
       </div>
       <svg class="page-branch-right" viewBox="0 0 80 180" fill="none" aria-hidden="true" focusable="false">
     <path class="stem" d="M64.70 177.61 L62.29 173.13 L60.09 168.60 L58.08 164.03 L56.26 159.41 L54.60 154.75 L53.11 150.06 L51.77 145.33 L50.58 140.57 L49.51 135.78 L48.57 130.96 L47.74 126.12 L47.01 121.26 L46.38 116.37 L45.82 111.47 L45.34 106.55 L44.92 101.62 L44.56 96.67 L44.23 91.72 L43.94 86.76 L43.67 81.80 L43.42 76.84 L43.16 71.88 L42.90 66.93 L42.62 61.98 L42.32 57.04 L41.97 52.11 L41.58 47.19 L41.13 42.29 L40.61 37.40 L40.02 32.54 L39.33 27.70 L38.55 22.89 L37.66 18.10 L36.65 13.34 L35.52 8.62 L34.24 3.93 L33.76 4.07 L35.01 8.75 L36.12 13.46 L37.10 18.21 L37.96 22.99 L38.72 27.79 L39.37 32.62 L39.94 37.48 L40.43 42.35 L40.86 47.25 L41.22 52.16 L41.54 57.09 L41.82 62.02 L42.07 66.97 L42.31 71.93 L42.53 76.89 L42.76 81.85 L43.00 86.81 L43.27 91.78 L43.56 96.74 L43.90 101.69 L44.29 106.64 L44.74 111.58 L45.27 116.50 L45.88 121.41 L46.58 126.30 L47.38 131.18 L48.30 136.03 L49.34 140.86 L50.51 145.66 L51.83 150.44 L53.30 155.19 L54.94 159.90 L56.74 164.58 L58.73 169.22 L60.92 173.82 L63.30 178.39Z"/>
@@ -198,7 +204,7 @@
         <!-- Cada procedimento usa a imagem em desenho enviada pela cliente, combinando com o nome do card. -->
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/axilas.webp" alt="Desenho em traço preto de mulher com o braço levantado e a tira de cera na axila" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/axilas.webp" alt="Desenho em traço preto de mulher com o braço levantado e a tira de cera na axila" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Axilas" target="_blank" rel="noopener noreferrer" aria-label="Agendar Axilas pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -220,7 +226,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/virilha-completa.webp" alt="Desenho em traço preto de cintura com toalha e a tira de cera na virilha" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/virilha-completa.webp" alt="Desenho em traço preto de cintura com toalha e a tira de cera na virilha" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Virilha%20completa" target="_blank" rel="noopener noreferrer" aria-label="Agendar Virilha completa pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -242,7 +248,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/perna-inteira.webp" alt="Desenho em traço preto de mulher deitada na maca com a tira de cera na perna" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/perna-inteira.webp" alt="Desenho em traço preto de mulher deitada na maca com a tira de cera na perna" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Perna%20inteira" target="_blank" rel="noopener noreferrer" aria-label="Agendar Perna inteira pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -264,7 +270,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/meia-perna.webp" alt="Desenho em traço preto de pernas na maca com a tira de cera na canela" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/meia-perna.webp" alt="Desenho em traço preto de pernas na maca com a tira de cera na canela" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Meia%20perna" target="_blank" rel="noopener noreferrer" aria-label="Agendar Meia perna pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -286,7 +292,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/bracos.webp" alt="Desenho em traço preto de antebraço com a tira de cera sendo puxada" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/bracos.webp" alt="Desenho em traço preto de antebraço com a tira de cera sendo puxada" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Bra%C3%A7os" target="_blank" rel="noopener noreferrer" aria-label="Agendar Braços pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -308,7 +314,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/abdomen.webp" alt="Desenho em traço preto de abdômen com umbigo e a tira de cera na barriga" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/abdomen.webp" alt="Desenho em traço preto de abdômen com umbigo e a tira de cera na barriga" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Abd%C3%B4men" target="_blank" rel="noopener noreferrer" aria-label="Agendar Abdômen pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -330,7 +336,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/costas.webp" alt="Desenho em traço preto de mulher de costas com a tira de cera nas costas" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/costas.webp" alt="Desenho em traço preto de mulher de costas com a tira de cera nas costas" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Costas" target="_blank" rel="noopener noreferrer" aria-label="Agendar Costas pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -352,7 +358,7 @@
         </article>
         <article class="procedure-card">
           <div class="procedure-media">
-            <img class="procedure-photo" src="imagens/buco.webp" alt="Desenho em traço preto de rosto de perfil com a tira de cera acima dos lábios" width="768" height="768" loading="lazy" decoding="async">
+            <img class="procedure-photo" src="imagens/buco.webp" alt="Desenho em traço preto de rosto de perfil com a tira de cera acima dos lábios" width="1024" height="1024" loading="lazy" decoding="async">
             <a class="glass-btn" href="https://wa.me/554299427587?text=Ol%C3%A1%21%20Gostaria%20de%20agendar%3A%20Bu%C3%A7o" target="_blank" rel="noopener noreferrer" aria-label="Agendar Buço pelo WhatsApp (abre em nova aba)">
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
             </a>
@@ -389,8 +395,10 @@
       <div class="section-leaves" aria-hidden="true">
         <span class="wind-leaf" style="--top:18%;--size:19px;--dur:22s;--delay:-11s;--op:0.5;--from:10%;--to:84%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
         <span class="wind-leaf" style="--top:64%;--size:13px;--dur:27s;--delay:-20s;--op:0.4;--from:80%;--to:18%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:42%;--size:20px;--dur:22s;--delay:-7s;--op:0.55;--from:45%;--to:15%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
-        <span class="wind-leaf leaf-mobile" style="--top:82%;--size:16px;--dur:27s;--delay:-16s;--op:0.5;--from:25%;--to:65%;color:#6f8f78"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-mobile" style="--top:34%;--size:16px;--dur:20s;--delay:-8s;--op:0.55;--from:14%;--to:80%;color:#7a9a7e"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-mobile" style="--top:82%;--size:14px;--dur:25s;--delay:-16s;--op:0.5;--from:74%;--to:20%;color:#91a58c"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-wide" style="--top:30%;--size:15px;--dur:24s;--delay:-5s;--op:0.45;--from:22%;--to:72%;color:#a9bfa0"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
+        <span class="wind-leaf leaf-wide" style="--top:52%;--size:12px;--dur:29s;--delay:-22s;--op:0.4;--from:78%;--to:30%;color:#b7c9ad"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20 4C10.5 4 4.5 10 4.5 19.5 14 19.5 20 13.5 20 4Z"/><path d="M4.5 19.5C8 14.5 12.5 9.5 19 5" fill="none" stroke="#f4f1e6" stroke-opacity=".45" stroke-width="1"/></svg></span>
       </div>
       <h2 id="pacotes-titulo">Pacotes</h2>
       <p class="packages-text">Além dos procedimentos, eu também ofereço pacotes de epilação ou depilação e de clareamento, para você cuidar da sua pele com mais praticidade e carinho. Quer saber como funcionam? Ficou com dúvida? Me chama pelo meu <a href="https://wa.me/554299427587?text=Ol%C3%A1!%20Gostaria%20de%20saber%20mais%20sobre%20os%20pacotes." target="_blank" rel="noopener noreferrer" aria-label="Me chama pelo meu WhatsApp para saber sobre os pacotes (abre em nova aba)">WhatsApp</a>, que eu te explico tudo com calma.</p>
@@ -490,5 +498,18 @@
 
     <p class="footer-copy">© 2026 Espaço Depil — Todos os direitos reservados.</p>
   </footer>
+
+<aside class="pages-note" aria-labelledby="pages-note-title">
+  <span class="pn-badge">Nota para você — não faz parte do site da cliente</span>
+  <h2 id="pages-note-title">Por que a opção Pages não libera no Espa-o-Depil?</h2>
+  <p><strong>Motivo mais provável, pelo seu print:</strong> o repositório <code>Espa-o-Depil</code> está como <strong>Private (privado)</strong>. No plano gratuito do GitHub, o <strong>GitHub Pages só publica repositório público</strong>. Em repositório privado, a opção Pages fica bloqueada/indisponível — ela só libera com GitHub Pro, Team ou Enterprise.</p>
+  <p><strong>Como resolver — escolha uma:</strong></p>
+  <ol>
+    <li><strong>Deixar público (grátis):</strong> no repositório, vá em <code>Settings → General → Danger Zone → Change visibility → Make public</code>. Depois volte em <code>Settings → Pages</code> e selecione <code>Deploy from a branch → main → / (root) → Save</code>.</li>
+    <li><strong>Manter privado:</strong> só com plano pago (GitHub Pro). Sem isso, a opção não vai liberar.</li>
+  </ol>
+  <p>Se você tornar público, confira antes: hoje o site já tem o número real do WhatsApp e o Instagram da Kelly nos links, mas ainda está sem as fotos — é o mesmo checklist do README. Por isso a recomendação continua sendo manter privado até a Kelly aprovar, e só publicar quando estiver pronto.</p>
+</aside>
+
 </body>
 </html>

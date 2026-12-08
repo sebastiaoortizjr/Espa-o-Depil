@@ -1,4 +1,3 @@
-
 @font-face {
   font-family: "Inter Variable";
   src: url("fonts/inter-latin-wght-normal.woff2") format("woff2");
@@ -8,6 +7,7 @@
 }
 
 :root {
+  color-scheme: light;
   --cream: #f4f1e6;
   --sage: #91a58c;
   --sage-light: #dfe7d8;
@@ -18,6 +18,10 @@
   --leaf: #7a9a7e;
   --price: #6fcf8f;
   --shadow: 0 8px 24px #526b4d1f;
+  /* raio de borda ÚNICO dos cards do site: os cards de procedimentos
+     usam este valor e, no celular, a foto da Kelly usa o mesmo —
+     um padrão só de usabilidade para o site inteiro */
+  --card-radius: 18px;
   --gutter: clamp(20px, 3.75vw, 54px);
   --header-h: 84px;
   --ease-silk: cubic-bezier(.22, 1, .36, 1);
@@ -28,60 +32,22 @@
   --t-ui: .35s;        /* cores, pontos e detalhes */
 }
 
-/* ---------- modo escuro (escolha do usuário, salva; claro é o padrão) ----------
-   Mesma paleta de cores do site, só mais escura: o creme vira verde
-   bem escuro, os textos verdes escuros viram claros, e as superfícies
-   claras (seções, cards, blob do hero) ganham o tom escuro equivalente.
-   O fundo pastel das fotos dos procedimentos não muda: é a cor da
-   própria arte dos desenhos. */
+/* ---------- modo escuro: a MESMA paleta verde do site, só mais escura ----------
+   Igual ao site da Thais: o claro é o padrão, a escolha da pessoa fica
+   salva e não segue o sistema. Só os tons mudam de claro para escuro —
+   os verdes continuam os mesmos, para manter a consistência visual. */
 :root[data-tema="escuro"] {
-  --cream: #1d2a22;
-  --sage: #6d8a74;
-  --sage-light: #2e4034;
-  --sage-dark: #a9c2ab;
-  --ink: #e9efe4;
-  --ink-on-sage: #eef3ea;
-  --line: rgb(233 239 228 / .18);
-  --leaf: #8fae97;
-  --price: #6fcf8f;
-  --shadow: 0 8px 24px rgb(0 0 0 / .45);
-}
-[data-tema="escuro"] .section { background: #24352acc; }
-[data-tema="escuro"] .procedure-card { background: #2b3d31; }
-[data-tema="escuro"] .procedure-card::before {
-  box-shadow:
-    inset 0 0 0 4px #2b3d31,
-    inset 0 0 0 5px rgb(169 194 171 / .4);
-}
-[data-tema="escuro"] .hero-blob { background: #2a3d30; }
-[data-tema="escuro"] main::after { background: #26382d; }
-[data-tema="escuro"] .portrait {
-  background: linear-gradient(145deg, #2c4033, #243528);
-  color: #9db3a2;
-}
-[data-tema="escuro"] .skip-link { background: #3d5a48; color: #f4f1e6; }
-[data-tema="escuro"] .nav-indicator { background: #496b57; }
-[data-tema="escuro"] .desktop-nav {
-  background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .05) 55%, rgb(145 165 140 / .12));
-}
-[data-tema="escuro"] .mobile-nav {
-  background: linear-gradient(145deg, rgb(38 56 45 / .92), rgb(38 56 45 / .8) 52%, rgb(73 107 87 / .5));
-}
-[data-tema="escuro"] .mobile-nav a[aria-current="true"] {
-  background: linear-gradient(135deg, rgb(73 107 87 / .6), rgb(73 107 87 / .4));
-}
-/* botão de cuidado selecionado (ou sugerido) no escuro: fundo sálvia
-   fechado com texto claro, para o destaque continuar legível */
-[data-tema="escuro"] .care-toggle[aria-expanded="true"],
-[data-tema="escuro"] .care-toggle.is-destaque {
-  border-color: rgb(169 194 171 / .6);
-  background: linear-gradient(135deg, rgb(73 107 87 / .85), rgb(73 107 87 / .65) 52%, rgb(61 90 72 / .8));
-  color: #f4f1e6;
-}
-/* Pós-epilação no escuro: mesmo destaque mais fraco que o do Pré */
-[data-tema="escuro"] #care-btn-pos[aria-expanded="true"] {
-  border-color: rgb(169 194 171 / .35);
-  background: linear-gradient(135deg, rgb(73 107 87 / .5), rgb(73 107 87 / .38) 52%, rgb(61 90 72 / .5));
+  color-scheme: dark;
+  --cream: #1c2a21;
+  --sage: #6f8f78;
+  --sage-light: #33473a;
+  --sage-dark: #b7d1ac;
+  --ink: #e8eee1;
+  --ink-on-sage: #eef3e6;
+  --line: #43584a;
+  --leaf: #8fb094;
+  --price: #7fe0a0;
+  --shadow: 0 8px 24px rgb(0 0 0 / .35);
 }
 
 /* ---------- base ---------- */
@@ -89,10 +55,7 @@
 
 html {
   max-width: 100%;
-  /* âncora não some embaixo do cabeçalho fixo: o JS da rolagem suave
-     já lê esse valor do documento e compensa sozinho. Vale no mobile
-     e no desktop, porque o cabeçalho é fixo nos dois */
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: 16px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -159,35 +122,14 @@ a:focus-visible,
   overflow-x: clip;
 }
 
-/* cabeçalho acompanha a tela ao rolar (sticky) no mobile e no desktop,
-   igual ao do site da Thais: o nome fica à esquerda, o menu no meio
-   (desktop) / hambúrguer no canto (mobile) e o botão de claro/escuro
-   no canto, flutuando em cima enquanto a pessoa rola a página, no
-   claro e no escuro. O header é filho direto do body, então o sticky
-   vale na página inteira. Vidro translúcido com desfoque para o
-   conteúdo não aparecer através dele ao rolar */
 .site-header {
-  position: sticky;
-  top: 0;
-  /* sempre por cima de tudo ao rolar: nenhum card, seção ou elemento
-     decorativo do site passa de z-index 4, então 50 deixa o cabeçalho
-     (nome, menu e botão de tema) sempre visível e clicável no topo.
-     Só o skip-link (100, fora da tela, só aparece com teclado) fica
-     acima, como deve ser para acessibilidade */
-  z-index: 50;
+  position: relative;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-h);
   padding: 12px clamp(20px, 2.8vw, 40px);
-  background: rgb(244 241 230 / .94);
-  -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 8px 24px rgb(82 107 77 / .12);
-}
-[data-tema="escuro"] .site-header {
-  background: rgb(29 42 34 / .94);
-  box-shadow: 0 8px 24px rgb(0 0 0 / .4);
 }
 
 .brand {
@@ -259,47 +201,6 @@ a:focus-visible,
 }
 .nav-indicator.ready { opacity: 1; }
 
-/* botões do topo (tema + hambúrguer) sempre juntos no canto direito:
-   o tema fica ao lado do menu, no mesmo grupo, no celular e no desktop */
-.header-actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: 10px;
-  margin-left: auto;
-}
-
-/* botão lua/sol do modo claro/escuro, igual ao do site da Thais:
-   claro é o padrão (mostra a lua) e a escolha fica salva */
-.tema-toggle {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid rgb(255 255 255 / .55);
-  border-radius: 12px;
-  background: var(--sage-light);
-  color: var(--ink);
-  cursor: pointer;
-  transition:
-    background-color var(--t-ui) var(--ease-silk),
-    transform var(--t-zoom) var(--ease-silk);
-}
-.tema-toggle svg {
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.tema-toggle .icon-sun { display: none; }
-[data-tema="escuro"] .tema-toggle .icon-moon { display: none; }
-[data-tema="escuro"] .tema-toggle .icon-sun { display: block; }
-.tema-toggle:active { transform: scale(.95); }
-
 /* menu mobile */
 .menu-toggle {
   display: none;
@@ -321,6 +222,55 @@ a:focus-visible,
   stroke: currentColor;
   stroke-width: 1.6;
   stroke-linecap: round;
+}
+
+/* botões do topo (tema + menu) sempre juntos no canto direito,
+   igual ao site da Thais */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+/* botão lua/sol do modo claro/escuro, no mesmo vidro fosco do site:
+   no claro ele mostra a lua (aperte para escurecer); no escuro,
+   mostra o sol (aperte para clarear) */
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / .65);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgb(255 255 255 / .52), rgb(255 255 255 / .18) 52%, rgb(145 165 140 / .38));
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    0 8px 22px rgb(49 88 68 / .16),
+    inset 0 1px 0 rgb(255 255 255 / .6),
+    inset 0 -1px 0 rgb(255 255 255 / .18);
+  color: var(--ink-on-sage);
+  cursor: pointer;
+  transition: transform var(--t-zoom) var(--ease-silk), background-color var(--t-ui) var(--ease-silk);
+}
+.theme-toggle svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .icon-sun { display: none; }
+:root[data-tema="escuro"] .theme-toggle .icon-sun { display: block; }
+:root[data-tema="escuro"] .theme-toggle .icon-moon { display: none; }
+.theme-toggle:active { transform: scale(.95); }
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover { transform: scale(1.06); }
 }
 
 .mobile-nav {
@@ -370,64 +320,29 @@ a:focus-visible,
   flex-direction: column;
   align-items: flex-start;
   gap: 20px;
-  padding: 22px var(--hero-pad-x) 56px;
+  padding: 22px var(--hero-pad-x) 40px;
 }
 
-/* título do hero (H1): no desktop ele fica só para leitores de tela —
-   o nome "Espaço Depil" já está no canto do cabeçalho fixo, então o
-   título gigante duplicava e saiu da tela (ver o bloco min-width:
-   641px). No celular o h1 some por inteiro (display: none) e a marca
-   do cabeçalho assume */
+/* título do hero visível (antes era sr-only e não aparecia na tela):
+   headline grande com o subtítulo da Kelly abaixo */
 .hero-title {
   margin: 0;
   max-width: 24ch;
   color: var(--sage-dark);
-  font-size: clamp(44px, 7.5vw, 76px);
+  font-size: clamp(34px, 6vw, 56px);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -.03em;
 }
-/* frase de apresentação da Kelly em vidro, AO LADO da foto (como no
-   site da Thais) — nunca por cima dela: o card é um item do
-   hero-figure, ao lado do retrato no desktop e abaixo dele no celular */
-.hero-glass {
-  /* base 320px mas pode encolher: entre 641 e 652px de viewport a soma
-     rama (73px) + retrato (210px) + gaps (20px) + card (320px) passa
-     ~12px da largura do hero e o card era cortado na borda direita
-     (o .top tem overflow-x: clip); com flex-shrink o card cede sem
-     mudar nada no desktop, onde há sobra */
-  flex: 0 1 320px;
-  min-width: 0;
-  align-self: flex-end;
-  max-width: 320px;
-  margin: 0;
-  padding: 12px 16px;
-  border: 1px solid rgb(255 255 255 / .55);
-  border-radius: 16px;
-  background: linear-gradient(135deg, rgb(255 255 255 / .52), rgb(255 255 255 / .18) 52%, rgb(145 165 140 / .38));
-  -webkit-backdrop-filter: blur(12px) saturate(1.5);
-  backdrop-filter: blur(12px) saturate(1.5);
-  box-shadow:
-    0 8px 22px rgb(49 88 68 / .22),
-    inset 0 1px 0 rgb(255 255 255 / .45);
-  color: var(--ink-on-sage);
-  font-size: clamp(12.5px, 1.4vw, 14px);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0;
-  text-align: left;
-}
-.hero-glass h2 {
-  /* subtítulo H2 da Kelly: no celular mantém exatamente o visual do
-     antigo <strong> (mesmo tamanho do card); no desktop fica maior,
-     ver o bloco min-width: 641px */
+.hero-title small {
   display: block;
-  margin: 0;
-  font-size: inherit;
-  font-weight: 700;
-  line-height: 1.35;
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: clamp(15px, 1.6vw, 19px);
+  font-weight: 400;
+  line-height: 1.45;
+  letter-spacing: 0;
 }
-.hero-glass p { margin: 0; }
 
 .hero-blob {
   position: absolute;
@@ -452,16 +367,14 @@ a:focus-visible,
 }
 
 .hero-figure {
-  /* mesmo formato dos cards de procedimentos: retangular 4/5, com o
-     mesmo raio de borda dos cards (18px) — um só padrão no site todo.
-     A largura continua a atual do desktop; só a altura muda para a
-     proporção 4/5 dos cards (antes era 1.38, mais alta que a foto) */
   --pill-w: clamp(210px, 20.1vw, 290px);
-  --pill-h: calc(var(--pill-w) * 1.25);
+  --pill-h: calc(var(--pill-w) * 1.16);
   display: flex;
   flex: none;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 16px 24px;
+  max-width: 100%;
 }
 
 /* a rama nasce da lateral da tela e termina ao lado da foto */
@@ -474,7 +387,6 @@ a:focus-visible,
 }
 
 .portrait {
-  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -482,11 +394,7 @@ a:focus-visible,
   height: var(--pill-h);
   overflow: hidden;
   border: 1px solid var(--line);
-  /* mesmo formato dos cards de procedimentos: retangular, cobrindo toda
-     a área, com o mesmo raio de borda dos cards (18px) — um só padrão
-     no site todo. Antes era uma pílula redonda e a moldura em aquarela
-     ficava flutuando ao redor da foto */
-  border-radius: 18px;
+  border-radius: 999px;
   background: linear-gradient(145deg, #eeecdf, #e7e5d6);
   color: #6f8269;
   font-size: 13px;
@@ -500,24 +408,82 @@ a:focus-visible,
   object-fit: cover;
 }
 
-/* moldura de aquarela ao redor do retrato da Kelly: a arte fica numa
-   camada própria sobre a foto (centro transparente, só as folhinhas,
-   a flor e os corações aparecem), sem cobrir o rosto dela e sem
-   atrapalhar o card de vidro ao lado; só a moldura balança com o
-   vento, a foto fica parada */
-.portrait-frame {
+/* contorno da foto: a moldura em aquarela (.portrait-frame) fica
+   posicionada ao redor da foto, sem cobrir o rosto dela */
+.portrait-wrap {
   position: relative;
   flex: none;
-  padding: 14px;
 }
-.portrait-frame-art {
+
+/* moldura em aquarela ao redor da foto da Kelly: folhinhas, florzinha
+   e coraçõezinhos só nas bordas da arte — o centro é transparente e
+   o rosto dela fica livre. A moldura nunca intercepta toques.
+   CENTRALIZADA DE VERDADE, sem partes em branco e sem deslocamento:
+   o tamanho e a posição dela foram calculados da PRÓPRIA arte
+   (736×1104 px), cuja abertura interna transparente — onde a foto
+   encaixa — ocupa x ≈ 58–666 e y ≈ 59–1046 do arquivo. Com a
+   moldura em 121% × 111,8% do tamanho da foto, deslocada −9,5% à
+   esquerda e −6% para cima, essa abertura coincide EXATAMENTE com
+   o retângulo da foto: a linha da borda abraça os quatro lados da
+   foto por igual, sem sobra em branco entre a foto e a moldura e
+   sem a moldura invadir a foto, no celular e no desktop (as
+   porcentagens acompanham qualquer tamanho da foto). E a moldura
+   fica PARADA: sem a animação de balanço que ela tinha, porque o
+   balanço deslocava a moldura de um lado para o outro e ela nunca
+   estava de fato centralizada. */
+.portrait-frame {
   position: absolute;
-  inset: 0;
+  top: -6%;
+  left: -9.5%;
   z-index: 2;
+  width: 121%;
+  height: 111.8%;
   pointer-events: none;
-  background: url("imagens/borda-kelly.webp") center / 100% 100% no-repeat;
-  transform-origin: 50% 100%;
-  animation: branch-sway 7s ease-in-out -1.2s infinite alternate;
+}
+
+/* frase de apresentação da Kelly em vidro, DO LADO da foto —
+   igual ao site da Thais: um card ao lado do outro, no mesmo
+   fluxo da página. O card nunca fica sobre a imagem: no desktop
+   ele fica ao lado direito da foto; quando não cabe ao lado
+   (celular), ele quebra para a linha de baixo, abaixo da foto,
+   também sem cobrir nada dela. */
+.hero-glass {
+  position: static;
+  flex: 0 1 260px;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: auto;
+  max-width: 260px;
+  margin: 0;
+  padding: 14px 18px;
+  border: 1px solid rgb(255 255 255 / .65);
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgb(255 255 255 / .62), rgb(255 255 255 / .28) 52%, rgb(145 165 140 / .38));
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    0 12px 28px rgb(49 88 68 / .2),
+    0 2px 8px rgb(49 88 68 / .1),
+    inset 0 1px 0 rgb(255 255 255 / .65),
+    inset 0 -1px 0 rgb(255 255 255 / .18);
+  color: var(--ink-on-sage);
+  text-align: left;
+}
+.hero-glass strong,
+.hero-glass h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.hero-glass span {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: .92;
 }
 
 /* ---------- conteúdo ---------- */
@@ -531,12 +497,7 @@ main::after {
   position: absolute;
   bottom: 0;
   left: -140px;
-  /* atrás da rama do rodapé: antes a bolha (z-index 0, última na
-     ordem de pintura) cobria a rama, que só aparecia num fiapo no
-     canto do card de Pacotes. Com -1 a bolha continua visível como
-     fundo, mas a rama pinta por cima dela e aparece por trás do
-     card de Pacotes, que é meio transparente */
-  z-index: -1;
+  z-index: -2;
   width: 560px;
   height: 236px;
   border-radius: 0 70% 0 0 / 0 100% 0 0;
@@ -554,7 +515,10 @@ main::after {
   padding: var(--pad);
   border: 1px solid var(--line);
   border-radius: clamp(18px, 1.9vw, 28px);
-  background: #eae9dbe6;
+  /* fundo OPACO (antes era #eae9dbe6, 90%): é a mistura exata dele
+     sobre o creme da página — visual idêntico, mas agora nenhuma
+     folha decorativa aparece através da seção (ver bloco final) */
+  background: #ebeadd;
   box-shadow: var(--shadow);
 }
 
@@ -566,27 +530,12 @@ main::after {
   letter-spacing: -.02em;
 }
 
-/* card de Pacotes meio transparente de propósito: a rama decorativa
-   do fim da página aparece de leve por trás do card, sem atrapalhar
-   a leitura — o fundo continua quase opaco (87%) e o desfoque
-   amacia a rama que passa atrás, então o texto segue totalmente
-   legível. Só o Pacotes: as outras seções continuam opacas. */
-.section.packages {
-  background: rgb(234 233 219 / .87);
-  -webkit-backdrop-filter: blur(10px) saturate(1.1);
-  backdrop-filter: blur(10px) saturate(1.1);
-}
-[data-tema="escuro"] .section.packages {
-  background: rgb(36 53 42 / .87);
-}
-
-/* cuidados — o Pré-epilação já nasce destacado, mas com o painel
-   fechado: o cuidado antes da sessão é essencial e precisa atrair a
-   atenção primeiro, mas a pessoa é quem aperta para abrir. O destaque
-   é só visual (classe .is-destaque) e sai no primeiro toque, quando o
-   destaque passa a seguir o botão aberto. O Pós-epilação fica
-   disponível, sem destaque, para a cliente ver depois da sessão.
-   Um por vez: abrir um fecha o outro; apertar o mesmo botão fecha. */
+/* cuidados — o botão do Pré-epilação já nasce DESTACADO (cor forte),
+   porque ele é o cuidado essencial antes de qualquer sessão e precisa
+   chamar a atenção primeiro; mas o painel dele nasce FECHADO: quem
+   abre é a pessoa, apertando o botão. O destaque inicial é só visual
+   (classe .destaque) e some na primeira interação; a partir daí o
+   destaque acompanha o que estiver aberto, como sempre */
 .care-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -632,84 +581,23 @@ main::after {
   stroke-linejoin: round;
   transition: transform .45s var(--ease-suave);
 }
-.care-toggle[aria-expanded="true"],
-.care-toggle.is-destaque {
-  /* selecionado (ou sugerido, ao entrar no site): cor mais forte e mais
-     escura que o outro botão, para o cuidado se destacar de cara — o
-     texto continua verde escuro e legível (nada de letra branca sobre
-     o vidro claro); a seleção é marcada pelo fundo sálvia mais
-     fechado, pela borda mais escura e pela sombra mais forte. A seta
-     só gira no botão realmente aberto (regra do svg abaixo) */
-  border-color: rgb(49 88 68 / .75);
-  background: linear-gradient(135deg, rgb(122 154 126 / .8), rgb(122 154 126 / .6) 52%, rgb(73 107 87 / .68));
+.care-toggle[aria-expanded="true"] {
+  border-color: rgb(255 255 255 / .5);
+  background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / .06) 52%, rgb(73 107 87 / .72));
   -webkit-backdrop-filter: blur(14px) saturate(1.5);
   backdrop-filter: blur(14px) saturate(1.5);
   box-shadow:
-    0 12px 28px rgb(49 88 68 / .32),
-    0 0 0 1px rgb(49 88 68 / .22),
-    inset 0 1px 0 rgb(255 255 255 / .5),
+    0 8px 22px rgb(49 88 68 / .22),
+    inset 0 1px 0 rgb(255 255 255 / .45),
     inset 0 -1px 0 rgb(255 255 255 / .12);
-  color: var(--ink-on-sage);
+  color: #fff;
 }
 .care-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
-/* Pós-epilação selecionado: destaque mais fraco que o do Pré — a pessoa
-   precisa saber que está vendo o Pós e não o Pré, mas o Pré continua
-   sendo o destaque forte da seção (fundo sálvia mais claro, borda e
-   sombra mais suaves) */
-#care-btn-pos[aria-expanded="true"] {
-  border-color: rgb(49 88 68 / .45);
-  background: linear-gradient(135deg, rgb(122 154 126 / .45), rgb(122 154 126 / .32) 52%, rgb(73 107 87 / .38));
-  box-shadow:
-    0 8px 20px rgb(49 88 68 / .2),
-    0 0 0 1px rgb(49 88 68 / .12),
-    inset 0 1px 0 rgb(255 255 255 / .5),
-    inset 0 -1px 0 rgb(255 255 255 / .12);
-}
 .care-toggle:active { transform: scale(.98); }
-/* só o botão de Pós-epilação: o texto não pode quebrar — "a sessão"
-   descia para a linha de baixo ao clicar (o texto tem 244px a 15px e o
-   botão só tem ~212px livres num celular de 360px) */
-#care-btn-pos span { white-space: nowrap; }
 
 .care-panels .care-card {
   min-height: 0;
   margin-top: clamp(12px, 1.6vw, 23px);
-}
-
-/* ao abrir, o painel desce animando de forma suave (vale para Pré e
-   Pós-epilação: é o mesmo componente) */
-@keyframes care-open {
-  from { opacity: 0; transform: translateY(-12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.care-panels .care-card:not([hidden]) {
-  animation: care-open .5s var(--ease-silk);
-}
-
-/* ao fechar, o painel encolhe de forma suave e contínua até sumir:
-   altura, margem e preenchimento recolhem juntos por transição, e
-   o fade com o deslize para cima é feito por keyframes — a opacidade
-   NÃO pode ir por transição, porque ao tirar a animação de abertura
-   (care-fade, com fill) o valor dela some de repente e a transição
-   não pega; por keyframes o fade acontece de verdade. O JS fixa a
-   altura atual em estilo inline e anima até 0; a altura só sai do
-   layout quando a transição termina. A animação antiga (só opacity
-   e translateY) deixava o card ocupando a altura cheia durante o
-   fade e depois sumia de uma vez com o hidden — era esse o pulo
-   no fim do fechamento */
-@keyframes care-close {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-12px); }
-}
-.care-panels .care-card.is-closing:not([hidden]) {
-  animation: care-close .35s var(--ease-silk) forwards;
-  pointer-events: none;
-  overflow: hidden;
-  transition:
-    height .35s var(--ease-silk),
-    margin-top .35s var(--ease-silk),
-    padding-top .35s var(--ease-silk),
-    padding-bottom .35s var(--ease-silk);
 }
 
 .care-card,
@@ -784,18 +672,11 @@ main::after {
 .procedure-card::after { box-shadow: 0 6px 14px #3b5a4533; }
 
 /* procedimentos (carrossel) */
-/* A rama nasce DENTRO da seção de procedimentos, no canto superior
-   direito, e fica sempre ATRÁS do conteúdo: antes ela nascia 118px
-   acima da seção (top: -118px) com z-index 2, então pendia por cima
-   do card de Cuidados de cima e cobria a borda dele. Agora ela
-   começa no topo da própria seção (top: 0) com z-index 0, e o
-   conteúdo da seção (título, botões, painéis e carrossel) tem
-   z-index 1 — a rama aparece só no fundo, atrás de tudo. */
 .page-branch-right {
   position: absolute;
-  top: 0;
+  top: 8px;
   right: -40px;
-  z-index: 0;
+  z-index: -1;
   width: 104px;
   height: auto;
   pointer-events: none;
@@ -803,24 +684,11 @@ main::after {
   animation: branch-sway 7s ease-in-out infinite alternate;
 }
 
-/* conteúdo da seção sempre acima da rama decorativa */
-.section > h2,
-.section > .care-actions,
-.section > .care-panels,
-.section > .procedure-track {
-  position: relative;
-  z-index: 1;
-}
-
 /* balanço leve da rama, como folha ao vento */
 @keyframes branch-sway {
   from { transform: rotate(-2.4deg); }
   to { transform: rotate(2.4deg); }
 }
-
-/* (moldura botânica dos procedimentos removida a pedido: poluía
-   visualmente. Os cards voltam com a moldura antiga, agora só com
-   listras finas — ver .procedure-card::before) */
 
 /* margem negativa + padding dão respiro para o zoom e a sombra não serem cortados */
 .procedure-track {
@@ -850,28 +718,27 @@ main::after {
   flex: 0 0 calc((100% + var(--pad) - var(--n) * var(--gap)) / (var(--n) + var(--peek)));
   aspect-ratio: 4 / 5;
   padding: var(--card-pad);
-  border-radius: 18px;
+  /* moldura clássica de quadro antigo: a linha externa fina é a
+     borda do próprio card... */
+  border: 1px solid var(--sage-dark);
+  border-radius: var(--card-radius);
   background: #e3eadb;
   scroll-snap-align: start;
 }
 
+/* ...e a linha interna fina, alguns px para dentro, completa o par
+   de listras duplas ao redor do card. Sem folhas, sem ramas e sem
+   animação: só as duas linhas, limpas. Fica dentro do respiro do
+   card (padding), sem tocar na foto nem no texto, e nunca
+   intercepta cliques. */
 .procedure-card::before {
   position: absolute;
-  inset: 0;
+  inset: 5px;
   z-index: 1;
-  /* moldura clássica de quadro antigo: só duas listras finas em volta
-     do card, sem folhas nem ramas — simples e limpa. A linha externa
-     fica na borda do card e a interna a 5px dela, com o fundo do card
-     no meio. A moldura decorativa nunca pode interceptar cliques — sem
-     isso ela ficava por cima da mídia e os botões "Ver mais" e de
-     agendar do card não recebiam o clique */
-  pointer-events: none;
-  border: 1px solid rgb(73 107 87 / .45);
-  border-radius: inherit;
-  box-shadow:
-    inset 0 0 0 4px #e3eadb,
-    inset 0 0 0 5px rgb(73 107 87 / .35);
+  border: 1px solid rgb(73 107 87 / .55);
+  border-radius: 13px;
   content: "";
+  pointer-events: none;
 }
 
 .procedure-media {
@@ -887,21 +754,25 @@ main::after {
 }
 
 /* imagem de cada procedimento: o desenho aparece inteiro, sem corte,
-   sobre o fundo verde pastel da própria arte (mesmo tom nas 8 imagens);
-   o respiro de baixo reserva a área do nome/preço */
+   CENTRALIZADO e enquadrado na área da mídia do card — a imagem ocupa
+   a área inteira do card e o desenho (object-fit: contain) fica no
+   centro exato dela, com as margens iguais dos quatro lados; o fundo
+   verde pastel é o mesmo tom da própria arte (igual nas 8 imagens),
+   então as margens se misturam ao desenho sem emenda. Antes a imagem
+   tinha um respiro assimétrico (118px embaixo) que empurrava o
+   desenho para o alto e para um canto da área útil do card. */
 .procedure-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  padding: 10px 12px 118px;
   background: #c9dbc0;
   object-fit: contain;
+  object-position: center;
 }
 
 /* sombra que sobe de baixo para cima: dá contraste ao texto sobre qualquer foto */
 .media-info {
-  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -1099,16 +970,11 @@ main::after {
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- ramas (decoração) ---------- */
-/* A rama do rodapé fica atrás das seções: antes ela tinha z-index 1
-   e vinha depois das seções no HTML, então os 48px dela que passavam
-   do respiro do fim da página entravam por cima do canto do card de
-   Pacotes. Com z-index 0 ela fica abaixo das seções (z-index 1) e
-   aparece só no respiro do fim da página, atrás de tudo. */
 .page-branch-bottom {
   position: absolute;
   bottom: 0;
   left: 0;
-  z-index: 0;
+  z-index: -1;
   width: 150px;
   height: 200px;
   pointer-events: none;
@@ -1239,7 +1105,6 @@ main::after {
   .care-card:hover::after,
   .procedure-card:hover::after { opacity: 1; }
   .glass-btn:hover { background: linear-gradient(135deg, rgb(255 255 255 / .38), rgb(255 255 255 / .14) 52%, rgb(23 56 42 / .42)); transform: scale(1.08); }
-  .tema-toggle:hover { transform: scale(1.08); }
   .glass-btn:hover svg { transform: translate(2px, -2px); }
   .social-link:hover { transform: scale(1.05); }
   .carousel-arrow:hover:not(:disabled) { transform: scale(1.1); }
@@ -1274,21 +1139,44 @@ main::after {
   /* risquinhos do menu um pouco maiores no celular */
   .menu-toggle svg { width: 30px; height: 30px; }
 
-  .hero { --hero-pad-x: 16px; padding: 14px 16px 36px; }
-  /* título duplicado no mobile: o nome "Espaço Depil" já está no
-     cabeçalho, então o h1 grande some por inteiro e a frase da Kelly
-     ocupa a largura cheia do hero, em poucas linhas legíveis */
-  .hero-title { display: none; }
-  /* no celular o card vai para baixo da foto, em largura cheia,
-     sem cobrir o retrato */
-  .hero-figure { flex-wrap: wrap; }
-  .hero-glass { flex: 1 1 100%; max-width: none; align-self: stretch; padding: 10px 14px; }
-  /* foto da Kelly no celular: centralizada e no tamanho antigo
-     (290×337 exibidos). A rama lateral empurrava a foto para o canto,
-     então ela some no mobile e a foto centraliza na tela; a moldura
-     em aquarela acompanha o novo tamanho */
-  .hero-figure { --pill-w: min(290px, calc(100vw - 60px)); --pill-h: calc(var(--pill-w) * 1.16); justify-content: center; }
-  .hero-branch { display: none; }
+  .hero { --hero-pad-x: 16px; padding: 14px 16px 28px; }
+  /* foto no tamanho antigo no celular (a largura que ela tinha antes
+     de virar retângulo), para não ocupar tanta tela */
+  .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); gap: 14px 16px; position: relative; }
+
+  /* foto da Kelly no celular: o MESMO formato das imagens dos
+     procedimentos — retângulo 4/5 (a proporção dos cards), com a
+     imagem cobrindo toda a área (object-fit: cover), sem ficar
+     redonda/pílula, e com o raio de borda exatamente igual ao dos
+     cards de procedimentos (--card-radius: um padrão só para o
+     site inteiro). A moldura em aquarela (.portrait-frame) é
+     posicionada ao redor da foto, então acompanha o formato
+     automaticamente, abraçando o retângulo em vez de flutuar.
+     Tamanho e posição: a foto volta à largura antiga (--pill-w) e
+     fica CENTRALIZADA na tela (margin-inline: auto). Para ela poder
+     centralizar de verdade, a rama decorativa sai do fluxo no
+     celular e fica absoluta na borda esquerda da tela, onde ela já
+     aparecia — antes, em fluxo, ela empurrava a foto para o canto
+     direito e a foto esticava até ocupar o resto da linha. */
+  .hero-branch {
+    position: absolute;
+    top: 0;
+    left: calc(var(--hero-pad-x) * -1);
+    margin-left: 0;
+  }
+  .portrait-wrap {
+    flex: 0 0 auto;
+    width: var(--pill-w);
+    max-width: 100%;
+    min-width: 0;
+    margin-inline: auto;
+  }
+  .portrait {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--card-radius);
+  }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
 
   main { padding-bottom: 120px; }
@@ -1302,32 +1190,18 @@ main::after {
   }
 
   .care-actions { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  /* só o botão de Pós-epilação: fonte e respiro menores no celular para o
-     texto inteiro ("Pós-epilação — depois da sessão", 220px a 13.5px)
-     caber numa linha dentro dos ~232px livres a 360px */
-  #care-btn-pos { padding: 14px 12px; gap: 8px; font-size: 13.5px; }
   .care-panels .care-card { margin-top: 14px; }
   .care-card { font-size: 16px; }
 
   .procedure-track { --n: 1; --gap: 14px; }
 
-  /* chips de pacotes lado a lado no celular, na mesma linha */
-  .chips { flex-wrap: nowrap; gap: 10px; }
-  .chip { flex: 1 1 0; min-width: 0; text-align: center; }
+  .chips { gap: 10px; }
 
-  .page-branch-right { top: 0; right: -12px; width: 72px; }
-  .procedure-photo { padding: 8px 10px 112px; }
-  /* a rama do rodapé sobe 90px no celular: as folhas de cima passam
-     por trás do canto inferior esquerdo do card de Pacotes, que é
-     meio transparente — a rama aparece de leve por trás do card */
-  .page-branch-bottom { width: 96px; height: 128px; bottom: 90px; }
+  .page-branch-right { top: 8px; right: -12px; width: 72px; }
+  .page-branch-bottom { width: 96px; height: 128px; }
 
   .footer { gap: 18px; padding: 28px 14px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  /* WhatsApp e Instagram lado a lado no celular, na mesma linha */
-  .footer-social { flex-wrap: nowrap; gap: 10px; }
-  .social-link { flex: 1 1 0; justify-content: center; }
-  /* folhas extras do mobile aparecem */
-  .leaf-mobile { display: block; }
+  .footer-social { gap: 12px; }
   .footer-copy { font-size: 12.5px; padding: 0 8px; }
   .social-link { gap: 8px; min-width: 0; padding: 8px 12px; }
   .social-link svg { width: 28px; height: 28px; }
@@ -1341,114 +1215,27 @@ main::after {
   .mobile-nav { display: none !important; }
 }
 
-/* ---------- desktop: cabeçalho fixo + título único ----------
-   O sticky e o vidro do cabeçalho já valem na base (mobile e desktop);
-   aqui só entram os ajustes próprios do desktop (min-width: 641px):
-   grade que centraliza o menu de verdade e marca oculta para não
-   duplicar o título. No celular o menu, a marca e o hero continuam
-   como estão, só que o cabeçalho agora também acompanha a rolagem. */
-@media (min-width: 641px) {
-  /* âncora não some embaixo do cabeçalho fixo: o JS da rolagem suave
-     já lê esse valor do documento e compensa sozinho */
-  html { scroll-padding-top: calc(var(--header-h) + 12px); }
-
-  /* cabeçalho acompanha a tela ao rolar (sticky): o menu fica em cima,
-     no meio, e o botão de claro/escuro no canto, flutuando — no claro
-     e no escuro. O header saiu do .top no HTML para o sticky valer na
-     página inteira (dentro do .top ele só grudaria durante o hero).
-     Grade 1fr/auto/1fr: o menu fica centralizado de verdade, sem
-     depender da largura da marca nem dos botões */
-  .site-header {
-    position: sticky;
-    top: 0;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    /* vidro flutuante: creme translúcido com desfoque, quase invisível
-       no topo e legível sobre o conteúdo ao rolar */
-    background: rgb(244 241 230 / .94);
-    -webkit-backdrop-filter: blur(14px) saturate(1.4);
-    backdrop-filter: blur(14px) saturate(1.4);
-    box-shadow: 0 8px 24px rgb(82 107 77 / .12);
-  }
-  [data-tema="escuro"] .site-header {
-    background: rgb(29 42 34 / .94);
-    box-shadow: 0 8px 24px rgb(0 0 0 / .4);
-  }
-
-  /* o nome "Espaço Depil" volta no canto superior esquerdo do desktop,
-     menor para caber no cabeçalho, acompanhando a tela ao rolar junto
-     com o menu e o botão de tema, igual ao mobile. Só o nome: o
-     subtítulo pequeno ("Sou a Kelly Isabel...") some aqui porque ele
-     já está no H2 do card do hero */
-  .brand { font-size: 18px; }
-  .brand-name small { display: none; }
-
-  /* título gigante do hero fora da tela no desktop: o nome "Espaço
-     Depil" já está no canto do cabeçalho fixo, então o H1 duplicava.
-     Ele continua no HTML, só para leitores de tela — visualmente
-     escondido e fora do fluxo, sem ocupar espaço: a foto da Kelly e
-     o card sobem e ficam no lugar, sem o título enorme acima */
-  .hero-title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .desktop-nav { grid-column: 2; justify-self: center; }
-  .header-actions { grid-column: 3; justify-self: end; margin-left: 0; }
-
-  /* subtítulo H2 da Kelly maior no desktop, mantendo a hierarquia
-     H1 (Espaço Depil) > H2 (Sou a Kelly Isabel, sua epiladora) */
-  .hero-glass h2 { font-size: clamp(19px, 2.2vw, 26px); line-height: 1.3; }
-
-  /* rodapé compacto no desktop: o main tinha 208px de respiro embaixo
-     só para caber a rama de 200px, e o rodapé somava mais 38px em cima
-     — os botões ficavam ~282px abaixo da última seção. A rama encolhe
-     para 90×120 e o respiro cai para 72px (a rama continua cabendo sem
-     invadir a seção), e o rodapé perde padding e folga interna.
-     A rama sobe 76px: as folhas de cima passam por trás do canto
-     inferior esquerdo do card de Pacotes, que é meio transparente —
-     a rama aparece de leve por trás do card, sem encostar no texto */
-  main { padding-bottom: 72px; }
-  main::after { width: 300px; height: 120px; }
-  .page-branch-bottom { width: 90px; height: 120px; bottom: 76px; }
-  .footer { gap: 14px; padding: 20px clamp(24px, 7vw, 100px) calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-}
-
 @media (max-width: 380px) {
   .social-copy small { display: none; }
   .footer { gap: 16px; }
   .footer-social { gap: 10px; }
-  /* só o botão de Pós-epilação: entre ~341 e ~349px de viewport o texto
-     (216px a 13.5px, medido na fonte Inter) não cabe nos ~213px livres
-     do botão e, como o span tem white-space: nowrap, ele estourava a
-     borda do botão; a 12.5px o texto tem 200px e cabe com folga */
-  #care-btn-pos { padding: 12px 12px; font-size: 12.5px; }
 }
 
 /* ---------- telas muito estreitas (relógios) ---------- */
 @media (max-width: 340px) {
-  :root { --header-h: 60px; }
+  :root { --header-h: 60px; --card-radius: 14px; }
 
   .site-header { gap: 2px; padding: 6px 8px 6px 12px; }
   .brand { font-size: 16px; }
   .brand-name small { font-size: 8px; }
   .menu-toggle { width: 40px; height: 40px; }
-  /* o botão de tema acompanha o hambúrguer no mesmo tamanho */
-  .tema-toggle { width: 40px; height: 40px; }
   .mobile-nav { right: 8px; left: 8px; padding: 6px; }
   .mobile-nav a { padding: 11px 8px; font-size: 14px; }
 
-  .hero { --hero-pad-x: 10px; padding: 10px 10px 24px; }
-  .hero-figure { --pill-w: min(290px, calc((100vw - 18px) / 1.348)); gap: 6px; }
-  .portrait { font-size: 10px; border-radius: 14px; }
+  .hero { --hero-pad-x: 10px; padding: 10px 10px 22px; }
+  .hero-figure { --pill-w: min(290px, calc((100vw - 18px) / 1.348)); gap: 10px; }
+  .hero-glass { flex-basis: 160px; max-width: 100%; margin-left: 0; }
+  .portrait { font-size: 10px; }
   .hero-blob { top: -90px; right: -90px; width: 190px; }
 
   main { padding-bottom: 96px; }
@@ -1465,14 +1252,12 @@ main::after {
 
   .care-actions { gap: 10px; }
   .care-toggle { min-height: 50px; padding: 12px 16px; font-size: 14.5px; }
-  /* só o botão de Pós-epilação: a 300px o texto (204px a 12.5px) cabe
-     nos ~212px livres; sem isso "a sessão" descia de linha */
-  #care-btn-pos { padding: 12px 12px; font-size: 12.5px; }
   .care-panels .care-card { margin-top: 10px; }
   .care-card { padding: 12px; border-radius: 14px; font-size: 14px; }
 
   .procedure-track { --gap: 10px; padding-block: 12px 20px; }
-  .procedure-card { --card-pad: 10px; border-radius: 14px; }
+  .procedure-card { --card-pad: 10px; border-radius: var(--card-radius); }
+  .procedure-card::before { border-radius: 9px; }
   .procedure-media { border-radius: 10px; }
   .media-info { --fade: 56px; gap: 2px; padding: 68px 10px 10px; }
   .procedure-card h3 { font-size: 15px; }
@@ -1482,7 +1267,7 @@ main::after {
   .glass-btn svg { width: 16px; height: 16px; }
 
   .packages-text { font-size: 14px; }
-  .chip { padding: 8px 10px; font-size: 12px; }
+  .chip { padding: 8px 14px; font-size: 13px; }
 
   .carousel-controls { margin-top: 0; }
   .carousel-arrow { width: 36px; height: 36px; }
@@ -1491,7 +1276,7 @@ main::after {
   .page-branch-bottom { width: 70px; height: 93px; }
 
   .footer { gap: 14px; padding: 20px 8px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  .footer-social { flex-wrap: nowrap; gap: 8px; }
+  .footer-social { flex-wrap: wrap; gap: 8px; }
   .footer-copy { font-size: 11.5px; }
   .social-link { gap: 6px; }
   .social-link svg { width: 24px; height: 24px; }
@@ -1501,14 +1286,8 @@ main::after {
 
 @media (max-width: 280px) {
   .brand-name small { display: none; }
-  /* só o botão de Pós-epilação: a 280px o texto (196px a 12px) cabe
-     nos ~202px livres, sem quebrar "a sessão" para baixo */
-  #care-btn-pos { font-size: 12px; padding: 10px 8px; gap: 6px; }
   .footer-social { flex-direction: column; }
   .footer-divider { display: none; }
-  /* pacotes continuam lado a lado até em telas bem estreitas */
-  .chips { flex-wrap: nowrap; gap: 8px; }
-  .chip { padding: 7px 8px; font-size: 11px; }
 }
 
 /* Sem bloco de "prefers-reduced-motion" de propósito: a pedido da dona
@@ -1568,18 +1347,10 @@ main::after {
    scroll, a folha some da tela junto com a seção dela, como qualquer
    outro conteúdo da seção. A camada fica com z-index -1 dentro do
    contexto da seção, ou seja, sempre atrás de cards, textos e
-   botões, nunca por cima deles. Ela começa abaixo da faixa do título
-   (top: 64–104px): antes as folhas nasciam no topo da seção e uma
-   folha voando passava por cima das letras do título ("Cuidados",
-   "Pacotes") — atrás do texto na ordem de pintura, mas encostada
-   nas letras a ponto de parecer que cobria. Abaixo do título elas
-   voam só sobre o fundo da seção, atrás dos botões e dos cards. */
+   botões, nunca por cima deles. */
 .section-leaves {
   position: absolute;
-  top: clamp(64px, 9vw, 104px);
-  right: 0;
-  bottom: 0;
-  left: 0;
+  inset: 0;
   z-index: -1;
   overflow: hidden;
   border-radius: inherit;
@@ -1589,10 +1360,7 @@ main::after {
   position: absolute;
   top: var(--top, 10%);
   width: var(--size, 18px);
-  /* folhas mais apagadas (70% da opacidade original): são textura de
-     fundo, não podem parecer que cobrem texto quando passam atrás
-     de um parágrafo ou de um painel aberto */
-  opacity: calc(var(--op, .5) * .7);
+  opacity: var(--op, .5);
   will-change: left, transform;
   animation: leaf-drift var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate;
 }
@@ -1603,30 +1371,55 @@ main::after {
   to { left: var(--to, 84%); transform: translateY(6px) rotate(18deg); }
 }
 
-/* No desktop as folhas somiam: o tamanho delas é fixo em px (13–22px)
-   com opacidade baixa (.4–.5) e verde bem claro sobre o fundo creme.
-   No celular (390px) uma folha de 20px ocupa ~5% da largura da tela e
-   se destaca; no desktop (1440px) a mesma folha ocupa ~1,4% e some no
-   fundo — a animação rodava, mas era impossível de enxergar. Aqui as
-   folhas ganham tamanho, opacidade e contraste proporcionais à tela
-   grande, sem mudar nada no mobile. */
+/* trajeto orgânico das folhas no DESKTOP (leaf-drift-wide): em vez de
+   atravessar a seção numa linha quase reta com uma única subidinha no
+   meio (movimento mecânico, robotizado), a folha sobe e desce várias
+   vezes no caminho, em alturas e ritmos irregulares, balançando a
+   rotação junto — como uma folha de verdade levada pelo vento, que
+   ganha e perde altura o tempo todo. A ida (left) continua indo de
+   --from até --to e a volta é o mesmo caminho ao contrário
+   (animation-direction: alternate do .wind-leaf). Só no desktop:
+   no celular vale o leaf-drift de sempre. */
+@keyframes leaf-drift-wide {
+  0% { left: var(--from, 6%); transform: translateY(0) rotate(-14deg); }
+  16% { transform: translateY(-18px) rotate(3deg); }
+  34% { transform: translateY(5px) rotate(-9deg); }
+  52% { transform: translateY(-24px) rotate(8deg); }
+  68% { transform: translateY(-3px) rotate(-5deg); }
+  84% { transform: translateY(-13px) rotate(6deg); }
+  100% { left: var(--to, 84%); transform: translateY(7px) rotate(17deg); }
+}
+
+/* No desktop as folhas ficam SUAVES E APAGADAS: o verde forte de
+   antes (folhas grandes, opacidade alta e cor saturada) pesava sobre
+   os textos e comprometia a leitura. Agora, só no desktop, elas
+   ficam menores que o reforço antigo, com metade da opacidade, o
+   verde bem mais claro e dessaturado (brightness alto + saturação
+   baixa) — viram uma textura de fundo discreta atrás do conteúdo.
+   E o trajeto passa a ser o orgânico (leaf-drift-wide, acima), com
+   a folha subindo e descendo no caminho. No lugar do reforço,
+   entraram MAIS folhas (as .leaf-wide extras em cada camada), para
+   o movimento suave aparecer em mais pontos da página sem pesar.
+   No celular nada muda: tamanho, opacidade, cor e animação seguem
+   os de sempre. */
 @media (min-width: 641px) {
   .wind-leaf {
-    width: calc(var(--size, 18px) * 2.1);
-    /* no desktop também mais apagadas: antes chegavam a .85 de
-       opacidade e pareciam cobrir o texto quando passavam atrás dele */
-    opacity: min(.55, calc(var(--op, .5) + .1));
-    filter: brightness(.78) saturate(1.35);
+    width: calc(var(--size, 18px) * 1.7);
+    opacity: calc(var(--op, .5) * .5);
+    filter: brightness(1.3) saturate(.45);
+    animation-name: leaf-drift-wide;
   }
 }
+/* folhas extras que só existem no celular (ver bloco de correções
+   do mobile no fim desta folha de estilos) */
+.leaf-mobile { display: none; }
+
 /* folha extra que só existe no desktop, para a área larga do topo/hero
    não ficar longos segundos sem nenhuma folha visível */
 .leaf-wide { display: none; }
 @media (min-width: 641px) {
   .leaf-wide { display: block; }
 }
-/* folhas extras só no mobile: no desktop ficam escondidas */
-.leaf-mobile { display: none; }
 
 /* ---------- "Ver mais": painel com a descrição breve do procedimento ---------- */
 .more-btn {
@@ -1729,14 +1522,33 @@ main::after {
   .procedure-more { padding: 48px 10px 10px; }
 }
 
-/* cuidados: ao abrir, o painel entra com um fade suave;
-   fechado, ele sai da página (hidden) */
-@keyframes care-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.care-panels .care-card:not([hidden]) {
-  animation: care-fade .45s ease both;
+/* cuidados: ao abrir, o painel abre PARA BAIXO, de forma suave —
+   a altura cresce a partir do botão (o script mede a altura real
+   do conteúdo e anima até ela), o conteúdo desliza para baixo e
+   entra com fade; ao fechar, tudo recolhe junto para cima, com o
+   mesmo fade, até o painel sumir — sem travar.
+   Quem anima é SÓ a transição abaixo, dirigida pelo script: altura,
+   margem, respiros (padding) e bordas entram TODOS na transição,
+   porque uma caixa nunca fica menor que padding + borda somados —
+   se só a altura animasse, o painel pararia em 38px no celular
+   (18 + 18 de respiro + 1 + 1 de borda; 54px no desktop) e o resto
+   sumiria de uma vez quando o script escondesse o painel: era esse
+   o pulo no fim do fechamento. Com tudo recolhendo junto, a altura
+   chega a 0 de forma contínua e esconder o painel não muda mais
+   nada no layout. E NÃO há keyframe com fill — um keyframe antigo
+   com "both" prendia o opacity/transform no estado final da
+   abertura e o fechamento ficava travado por ~1 segundo. */
+.care-panels .care-card {
+  overflow: hidden;
+  transition:
+    height .55s var(--ease-suave),
+    margin-top .55s var(--ease-suave),
+    padding-top .55s var(--ease-suave),
+    padding-bottom .55s var(--ease-suave),
+    border-top-width .55s var(--ease-suave),
+    border-bottom-width .55s var(--ease-suave),
+    opacity .45s ease,
+    transform .55s var(--ease-suave);
 }
 
 /* celular: o procedimento atual do carrossel ganha um zoom de destaque;
@@ -1750,4 +1562,566 @@ main::after {
 }
 @media (hover: hover) and (pointer: fine) {
   .care-toggle:hover { transform: scale(1.02); }
+}
+
+.pages-note{position:relative;z-index:1;max-width:1100px;margin:28px auto 40px;padding:22px 22px 18px;background:#17382a;color:#f4f1e6;border-radius:18px;line-height:1.6}
+.pages-note h2{margin:0 0 10px;font-size:20px;color:#fff}
+.pages-note p,.pages-note li{font-size:14.5px}
+.pages-note code{background:rgba(255,255,255,.14);padding:2px 6px;border-radius:6px}
+.pages-note a{color:#8fe3a8;text-decoration:underline}
+.pages-note .pn-badge{display:inline-block;background:#6fcf8f;color:#17382a;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+
+/* ---------- correções só do celular ---------- */
+@media (max-width: 640px) {
+  /* 1) nome uma só vez: no celular vale o "Espaço Depil" do cabeçalho.
+     Só o nome grande do hero some (display: none no .hero-name) — a
+     frase da Kelly logo abaixo continua aparecendo como apresentação,
+     em largura cheia e em poucas linhas legíveis. Nada de font-size: 0
+     no título: isso zerava o max-width em ch do h1 e espremia a frase
+     numa coluna de uma palavra por linha. */
+  .hero-title { max-width: none; }
+  .hero-name { display: none; }
+  .hero-title small { margin-top: 0; }
+
+  /* 2) Cuidados selecionado no celular (vale para o Pós-epilação;
+     o Pré tem a regra própria dele, bem mais forte, mais abaixo):
+     a letra NÃO fica branca. O botão aberto mantém o texto verde
+     escuro legível e quem sinaliza a seleção é a borda — um verde
+     um pouco mais escuro — junto de uma sombra mais marcada. */
+  .care-toggle[aria-expanded="true"] {
+    border: 2px solid var(--sage-dark);
+    background: linear-gradient(135deg, rgb(255 255 255 / .6), rgb(255 255 255 / .28) 52%, rgb(145 165 140 / .5));
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow:
+      0 14px 30px rgb(49 88 68 / .3),
+      0 3px 10px rgb(49 88 68 / .18),
+      inset 0 1px 0 rgb(255 255 255 / .65),
+      inset 0 -1px 0 rgb(255 255 255 / .2);
+    color: var(--ink-on-sage);
+  }
+
+  /* 3) Rodapé: WhatsApp e Instagram lado a lado, nunca um embaixo
+     do outro — as duas pílulas dividem a largura da linha. */
+  .footer-social { flex-wrap: nowrap; }
+  .social-link { flex: 1 1 0; min-width: 0; justify-content: center; }
+  .social-copy { min-width: 0; }
+
+  /* 4) Mais folhas no celular: as folhas extras de cada seção
+     aparecem, um pouco maiores e mais visíveis. Elas vivem dentro
+     da camada .section-leaves de cada seção (z-index -1), ou seja,
+     continuam sempre atrás de cards, textos e botões. */
+  .leaf-mobile { display: block; }
+  .wind-leaf { filter: brightness(.85) saturate(1.25); }
+
+  /* frase em vidro no celular: card DO LADO/ABAIXO da foto, nunca
+     sobre ela — igual ao site da Thais. Como foto + card não cabem
+     lado a lado na tela estreita, o card quebra para a linha de
+     baixo do .hero-figure (flex-wrap) e fica logo abaixo da foto,
+     alinhado à direita dela, em fluxo normal: sem position
+     absolute, sem deslocamento negativo e sem cobrir a cliente.
+     Sem rolagem para o lado. */
+  .hero-glass {
+    position: static;
+    flex: 1 1 200px;
+    align-self: auto;
+    max-width: 260px;
+    margin-left: auto;
+    padding: 12px 14px;
+    border-radius: 16px;
+  }
+  .hero-glass strong,
+  .hero-glass h2 { font-size: 14px; }
+  .hero-glass span { font-size: 13px; }
+
+  /* Pacotes no celular: as duas pílulas ficam um do lado do outro,
+     na mesma linha — sem quebrar para a linha de baixo. Elas
+     dividem a largura disponível (a primeira, de texto mais
+     longo, fica um pouco mais larga), com o texto centralizado. */
+  .chips {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .chip {
+    display: flex;
+    flex: 1.55 1 0;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 13.5px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .chip:last-child { flex: 1 1 0; }
+  /* no celular o título grande do hero some por completo: o nome
+     já está no cabeçalho e a frase de apresentação agora vive
+     só no card de vidro ao lado/abaixo da foto — nada duplicado */
+  .hero-title { display: none; }
+
+  /* Pacotes no celular: a frase fica CENTRALIZADA no meio do card —
+     o bloco é centrado na largura do card (margin-inline: auto) e
+     cada linha do texto é centrada (text-align: center). Só no
+     celular: no desktop a frase continua alinhada à esquerda,
+     do jeito que já estava certo. */
+  .section.packages .packages-text {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+/* correção pontual — só o botão Pós-epilação: ao clicar, no celular
+   ele ganha borda de 2px (estado selecionado) e perde 2px de largura
+   interna; como o texto dele é o mais longo dos dois botões, isso
+   empurrava "a sessão" para a linha de baixo. Aqui o texto dele
+   nunca quebra de linha e, ao expandir, o padding encolhe 1px de
+   cada lado para compensar a borda maior — a largura interna fica
+   exatamente igual à do estado fechado. Nada mais muda. */
+#care-btn-pos,
+#care-btn-pos span { white-space: nowrap; }
+#care-btn-pos span { flex: 0 1 auto; min-width: 0; }
+@media (max-width: 640px) {
+  #care-btn-pos[aria-expanded="true"] { padding: 13px 19px; }
+}
+@media (max-width: 340px) {
+  #care-btn-pos[aria-expanded="true"] { padding: 11px 15px; }
+}
+
+/* ---------- Pré-epilação em destaque desde o carregamento ----------
+   O Pré é o cuidado essencial antes de qualquer sessão, então o botão
+   dele já nasce destacado numa cor bem mais forte e mais escura que a
+   do Pós-epilação — que continua no vidro clarinho de sempre, sem
+   destaque. O destaque vale em dois momentos: com o painel aberto
+   (aria-expanded="true") e no carregamento da página, com o painel
+   ainda FECHADO (classe .destaque, só visual: a setinha continua
+   apontando para baixo e quem abre o conteúdo é a pessoa, no clique).
+   No desktop e no celular ele fica verde escuro fechado, com a letra
+   branca legível e sombra mais marcada, chamando a atenção primeiro. */
+#care-btn-pre[aria-expanded="true"],
+#care-btn-pre.destaque {
+  border-color: #2f5240;
+  background: linear-gradient(135deg, #315844 0%, #496b57 58%, #2f5240 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    0 14px 30px rgb(49 88 68 / .38),
+    0 3px 10px rgb(49 88 68 / .22),
+    inset 0 1px 0 rgb(255 255 255 / .35),
+    inset 0 -1px 0 rgb(255 255 255 / .1);
+  color: #fff;
+}
+/* no celular a borda selecionada é de 2px (mesma convenção do Pós):
+   o padding encolhe 1px de cada lado para a largura interna não mudar.
+   E o destaque fica REFORÇADO aqui dentro do próprio bloco mobile:
+   verde escuro fechado e letra branca, igual ao desktop — a regra
+   genérica de celular que clareia o botão expandido NÃO vale para
+   o Pré, que tem que carregar destacado e chamando a atenção. */
+@media (max-width: 640px) {
+  #care-btn-pre[aria-expanded="true"],
+  #care-btn-pre.destaque {
+    padding: 13px 19px;
+    border: 2px solid #2f5240;
+    background: linear-gradient(135deg, #315844 0%, #496b57 58%, #2f5240 100%);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow:
+      0 14px 30px rgb(49 88 68 / .38),
+      0 3px 10px rgb(49 88 68 / .22),
+      inset 0 1px 0 rgb(255 255 255 / .35),
+      inset 0 -1px 0 rgb(255 255 255 / .1);
+    color: #fff;
+  }
+}
+@media (max-width: 340px) {
+  #care-btn-pre[aria-expanded="true"],
+  #care-btn-pre.destaque { padding: 11px 15px; }
+}
+
+/* ---------- Pós-epilação selecionado: destaque mais fraco ----------
+   Quando o Pós está aberto, ele também fica destacado — quem está
+   vendo precisa saber que está no Pós, e não no Pré — mas num verde
+   sálvia médio, bem mais suave que o verde fechado e escuro do Pré:
+   destaque fraco, porém visível, com a letra verde escura legível.
+   Vale para o desktop e para o celular (no celular ele soma a borda
+   de 2px da regra genérica de botão expandido). */
+#care-btn-pos[aria-expanded="true"] {
+  border-color: var(--sage-dark);
+  background: linear-gradient(135deg, #bcccae 0%, #91a58c 100%);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    0 10px 24px rgb(49 88 68 / .28),
+    0 2px 8px rgb(49 88 68 / .16),
+    inset 0 1px 0 rgb(255 255 255 / .5),
+    inset 0 -1px 0 rgb(255 255 255 / .14);
+  color: var(--ink-on-sage);
+}
+
+/* ---------- modo escuro: componentes ----------
+   As variáveis escuras estão junto do :root; aqui ficam só os fundos
+   que eram cores fixas no claro e os vidros foscos, que no escuro
+   ganham a versão escura do mesmo verde. Nada muda de lugar nem de
+   tamanho — só claro vira escuro, na mesma paleta. */
+:root[data-tema="escuro"] .section { background: #26352b; }
+:root[data-tema="escuro"] .hero-blob { background: #2c4033; }
+:root[data-tema="escuro"] main::after { background: #24352a; }
+:root[data-tema="escuro"] .portrait {
+  background: linear-gradient(145deg, #2e4234, #243529);
+  color: #cfe0c6;
+}
+:root[data-tema="escuro"] .procedure-card { border-color: #5a7a63; background: #2a3d30; }
+:root[data-tema="escuro"] .procedure-card::before { border-color: rgb(183 209 172 / .38); }
+:root[data-tema="escuro"] .desktop-nav {
+  border-color: rgb(255 255 255 / .16);
+  background: linear-gradient(135deg, rgb(255 255 255 / .1), rgb(255 255 255 / .04) 55%, rgb(111 143 120 / .22));
+  box-shadow: 0 8px 24px rgb(0 0 0 / .3), inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -1px 0 rgb(255 255 255 / .06);
+}
+:root[data-tema="escuro"] .nav-indicator { background: #496b57; box-shadow: 0 8px 22px rgb(0 0 0 / .35); }
+:root[data-tema="escuro"] .desktop-nav a.is-active { color: #fff; }
+:root[data-tema="escuro"] .mobile-nav {
+  border-color: rgb(255 255 255 / .16);
+  background: linear-gradient(145deg, rgb(38 54 44 / .92), rgb(28 42 33 / .88) 52%, rgb(73 107 87 / .5));
+  box-shadow: 0 16px 36px rgb(0 0 0 / .45), inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -1px 0 rgb(255 255 255 / .06);
+}
+:root[data-tema="escuro"] .mobile-nav a[aria-current="true"] {
+  border-color: rgb(255 255 255 / .22);
+  background: linear-gradient(135deg, rgb(111 143 120 / .55), rgb(111 143 120 / .35));
+  color: #fff;
+}
+:root[data-tema="escuro"] .hero-glass,
+:root[data-tema="escuro"] .chip,
+:root[data-tema="escuro"] .social-link,
+:root[data-tema="escuro"] .theme-toggle {
+  border-color: rgb(255 255 255 / .18);
+  background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .05) 52%, rgb(111 143 120 / .3));
+  box-shadow:
+    0 12px 28px rgb(0 0 0 / .35),
+    inset 0 1px 0 rgb(255 255 255 / .2),
+    inset 0 -1px 0 rgb(255 255 255 / .06);
+}
+:root[data-tema="escuro"] .care-toggle {
+  border-color: rgb(255 255 255 / .18);
+  background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .05) 52%, rgb(111 143 120 / .32));
+  box-shadow:
+    0 8px 22px rgb(0 0 0 / .3),
+    inset 0 1px 0 rgb(255 255 255 / .2),
+    inset 0 -1px 0 rgb(255 255 255 / .06);
+}
+:root[data-tema="escuro"] .care-card {
+  border-color: rgb(255 255 255 / .16);
+  background: linear-gradient(145deg, rgb(255 255 255 / .1), rgb(255 255 255 / .04) 52%, rgb(73 107 87 / .55));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .18), inset 0 -1px 0 rgb(255 255 255 / .05);
+}
+:root[data-tema="escuro"] .dot::after { background: #55705f; }
+:root[data-tema="escuro"] .skip-link { background: #b7d1ac; color: #17382a; }
+/* no escuro, o Pré selecionado continua o mais forte da seção:
+   verde-sálvia fechado e mais presente que o vidro escuro do Pós */
+:root[data-tema="escuro"] #care-btn-pre[aria-expanded="true"],
+:root[data-tema="escuro"] #care-btn-pre.destaque {
+  border-color: #a8c3a0;
+  background: linear-gradient(135deg, #7a9a7e 0%, #5c7f66 58%, #496b57 100%);
+  box-shadow:
+    0 14px 30px rgb(0 0 0 / .45),
+    inset 0 1px 0 rgb(255 255 255 / .35),
+    inset 0 -1px 0 rgb(255 255 255 / .1);
+  color: #fff;
+}
+/* no escuro, o Pós selecionado ganha o destaque mais fraco dele:
+   um verde médio, presente mas bem menos intenso que o do Pré */
+:root[data-tema="escuro"] #care-btn-pos[aria-expanded="true"] {
+  border-color: #a8c3a0;
+  background: linear-gradient(135deg, #496b57 0%, #3a5745 100%);
+  box-shadow:
+    0 12px 26px rgb(0 0 0 / .4),
+    inset 0 1px 0 rgb(255 255 255 / .25),
+    inset 0 -1px 0 rgb(255 255 255 / .08);
+  color: #fff;
+}
+/* no celular escuro, o cuidado selecionado (Pós) mantém a sinalização
+   pela borda e pela sombra, sem o vidro claro do modo claro */
+@media (max-width: 640px) {
+  :root[data-tema="escuro"] .care-toggle[aria-expanded="true"] {
+    border: 2px solid var(--sage-dark);
+    background: linear-gradient(135deg, rgb(255 255 255 / .14), rgb(255 255 255 / .06) 52%, rgb(111 143 120 / .4));
+    box-shadow:
+      0 14px 30px rgb(0 0 0 / .45),
+      0 3px 10px rgb(0 0 0 / .3),
+      inset 0 1px 0 rgb(255 255 255 / .22),
+      inset 0 -1px 0 rgb(255 255 255 / .08);
+    color: var(--ink-on-sage);
+  }
+  :root[data-tema="escuro"] #care-btn-pre[aria-expanded="true"],
+  :root[data-tema="escuro"] #care-btn-pre.destaque {
+    background: linear-gradient(135deg, #7a9a7e 0%, #5c7f66 58%, #496b57 100%);
+    color: #fff;
+  }
+}
+
+/* ---------- ajustes só do DESKTOP (o mobile fica exatamente como está) ---------- */
+@media (min-width: 641px) {
+  /* 4) cabeçalho fixo/flutuante: acompanha a tela ao rolar, no claro
+     e no escuro — o fundo usa a variável do tema (--cream muda nos
+     dois modos), com desfoque do que passa atrás */
+  .top { padding-top: var(--header-h); z-index: 1000; }
+  .site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 10px 30px rgb(49 88 68 / .12);
+  }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
+
+  /* nome no canto superior esquerdo do cabeçalho, igual ao mobile:
+     volta a aparecer no desktop, em tamanho menor para caber bem
+     no cabeçalho fixo, acompanhando a tela ao rolar */
+  .brand { display: flex; font-size: 20px; }
+  /* subtítulo da marca escondido no desktop: a frase "Sou a Kelly
+     Isabel, sua epiladora" já está no card do hero, e no cabeçalho
+     ela era cortada/coberta pelo menu de navegação central */
+  .brand-name small { display: none; }
+  /* título gigante do hero removido no desktop: o nome "Espaço
+     Depil" já está no canto superior esquerdo do cabeçalho fixo,
+     então o H1 enorme era duplicado — a foto da Kelly e o card
+     sobem e ocupam o lugar dele, sem o título acima */
+  .hero-title { display: none; }
+
+  /* 3) menu de navegação exatamente no centro do cabeçalho,
+     independente do que está nos cantos */
+  .desktop-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  /* botão de claro/escuro continua no canto direito, flutuando
+     junto com o cabeçalho fixo */
+  .header-actions { margin-left: auto; }
+
+  /* 2) foto da Kelly no desktop: mesmo formato dos cards de
+     procedimentos — retangular, com o MESMO raio de borda deles
+     (--card-radius) — mantendo a largura e a altura atuais */
+  .portrait { border-radius: var(--card-radius); }
+
+  /* 1b) "Sou a Kelly Isabel, sua epiladora" como subtítulo H2,
+     maior e com mais destaque, ao lado da foto */
+  .hero-glass {
+    flex-basis: 330px;
+    max-width: 330px;
+    padding: 20px 22px;
+  }
+  .hero-glass h2 { font-size: clamp(21px, 2vw, 27px); }
+  .hero-glass span { font-size: 15.5px; }
+}
+
+/* ---------- botão claro/escuro no CELULAR: sempre visível ----------
+   Correção pontual, só no mobile (o desktop não muda): no celular o
+   botão lua/sol sumia do cabeçalho — restava só o hambúrguer e, no
+   modo escuro, um quadrado escuro vazio no lugar do botão. A causa:
+   o fundo dele é vidro fosco translúcido, que depende do desfoque
+   do que está atrás (a bolha decorativa do hero passa justamente
+   atrás do canto do cabeçalho); onde esse desfoque não se aplica,
+   o fundo escurece junto com a bolha e o ícone lua/sol perde o
+   contraste e some. Igual ao site da Thais — onde o botão de tema
+   tem fundo firme ao lado do hambúrguer — aqui o botão ganha, só
+   no celular, um fundo sólido de reserva por baixo do vidro, borda
+   e sombra mais marcadas e o ícone reforçado, nos dois temas.
+   Ele fica no canto direito do cabeçalho, imediatamente ao lado do
+   hambúrguer, acompanhando o cabeçalho. Nada mais muda. */
+@media (max-width: 640px) {
+  .header-actions {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    visibility: visible;
+    opacity: 1;
+    margin-left: auto;
+  }
+  .theme-toggle {
+    position: relative;
+    z-index: 6;
+    display: grid !important;
+    visibility: visible;
+    opacity: 1;
+    flex: none;
+    /* fundo firme por baixo do vidro: mesmo se o desfoque falhar,
+       o botão continua um quadrado claro bem definido sobre o fundo
+       e sobre a bolha do hero, como o botão de tema da Thais */
+    background-color: #eef2e2;
+    border-color: rgb(73 107 87 / .45);
+    box-shadow:
+      0 8px 22px rgb(49 88 68 / .22),
+      inset 0 1px 0 rgb(255 255 255 / .65),
+      inset 0 -1px 0 rgb(255 255 255 / .18);
+    color: var(--ink-on-sage);
+  }
+  .theme-toggle svg {
+    visibility: visible;
+    opacity: 1;
+    stroke-width: 2.1;
+  }
+  /* lua no claro, sol no escuro — explícito aqui dentro do mobile
+     para o ícone certo aparecer sempre, nos dois temas */
+  .theme-toggle .icon-moon { display: block; }
+  .theme-toggle .icon-sun { display: none; }
+  :root[data-tema="escuro"] .theme-toggle {
+    /* no escuro o fundo de reserva é um verde firme, bem mais claro
+       que o fundo da página e que a bolha, com a borda clara: o
+       botão se destaca e o sol fica legível ao lado do hambúrguer */
+    background-color: #3d5a47;
+    border-color: rgb(255 255 255 / .5);
+    box-shadow:
+      0 8px 22px rgb(0 0 0 / .4),
+      inset 0 1px 0 rgb(255 255 255 / .3),
+      inset 0 -1px 0 rgb(255 255 255 / .08);
+    color: #eef3e6;
+  }
+  :root[data-tema="escuro"] .theme-toggle .icon-sun { display: block; }
+  :root[data-tema="escuro"] .theme-toggle .icon-moon { display: none; }
+}
+@media (max-width: 340px) {
+  .theme-toggle { width: 40px; height: 40px; }
+}
+
+/* ---------- cabeçalho flutuante no CELULAR ----------
+   Igual ao desktop e ao site da Thais: no mobile o cabeçalho
+   inteiro — o nome "Espaço Depil", o botão de claro/escuro e o
+   hambúrguer — fica fixo no topo e acompanha a tela enquanto a
+   pessoa rola a página, flutuando sobre o conteúdo. O fundo usa a
+   variável do tema (--cream muda no claro e no escuro), com
+   desfoque do que passa atrás, então ele continua legível nos
+   dois modos. O .top ganha o respiro da altura do cabeçalho para
+   nada ficar escondido atrás dele, e os links de âncora param
+   abaixo do cabeçalho fixo. O menu aberto (mobile-nav) é absoluto
+   dentro do cabeçalho, então desce junto com ele. Nada mais muda. */
+@media (max-width: 640px) {
+  .top {
+    z-index: 2;
+    padding-top: var(--header-h);
+  }
+  .site-header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 60;
+    background: color-mix(in srgb, var(--cream) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 10px 30px rgb(49 88 68 / .12);
+  }
+  html { scroll-padding-top: calc(var(--header-h) + 12px); }
+}
+
+/* ---------- rodapé no DESKTOP: espaçamento menor ----------
+   Só no desktop (o celular fica exatamente como está): o respiro
+   de 208px no fim do <main> empurrava o rodapé muito para baixo e
+   deixava os botões de WhatsApp e Instagram longe do conteúdo.
+   Aqui esse respiro cai para 28px e o topo do rodapé encurta
+   junto — os botões sobem e ficam próximos da última seção, sem
+   mudar mais nada: textos, contatos, temas e o restante iguais. */
+@media (min-width: 641px) {
+  main { padding-bottom: 28px; }
+  .footer {
+    gap: 16px;
+    padding-top: 16px;
+  }
+}
+
+/* ---------- ramas e folhas SEMPRE atrás do conteúdo ----------
+   Correção final de camadas, vale para o celular e o desktop, no
+   claro e no escuro: nenhuma decoração (rama, folha voando, bolha
+   do hero ou raminho do rodapé) pode ficar por cima de card, texto
+   ou botão. As duas ramas que cobriam conteúdo foram para trás:
+   a rama da direita (.page-branch-right) tinha z-index 2 e nascia
+   118px ACIMA da seção de Procedimentos, pendurada por cima do
+   card de Cuidados — agora ela nasce dentro da própria seção
+   (top: 8px, regra acima) e fica com z-index -1, atrás do título,
+   dos cards e dos controles dela. A rama de baixo
+   (.page-branch-bottom) era irmã das seções com z-index 1 e o
+   mesmo nível das seções, então pintava por cima do card de
+   Pacotes, cobrindo o texto e o botão "Epilação ou depilação" —
+   agora ela fica com z-index -1 dentro do <main> (e a bolha de
+   fundo do main, ::after, com -2, atrás dela), ou seja: a rama só
+   aparece nas áreas livres da página (cantos e respiros), nunca
+   sobre uma seção. Para garantir, todo o conteúdo das seções e do
+   hero ganha camada própria explícita ACIMA da camada de folhas
+   (.section-leaves, z-index -1): títulos, botões de cuidados,
+   painéis, carrossel, textos, pacotes e o card de informações da
+   Kelly (.hero-glass) ficam sempre por cima de qualquer folha ou
+   rama que passe por perto. Nada muda de lugar, tamanho ou cor —
+   só a ordem de pintura. */
+.hero { z-index: 1; }
+.hero-branch { z-index: 0; }
+.portrait-wrap { z-index: 1; }
+.hero-glass { position: relative; z-index: 2; }
+.section h2,
+.care-actions,
+.care-panels,
+.procedure-track,
+.carousel-controls,
+.packages-text,
+.chips { position: relative; z-index: 1; }
+.footer-copy { position: relative; z-index: 1; }
+
+/* ---------- folhas soltas atrás do FUNDO — nunca sobre o conteúdo ----------
+   Correção definitiva das folhas que ainda apareciam sobre os
+   títulos "Cuidados" e "Procedimentos" no celular (e sobre o card
+   de vidro da Kelly no desktop). A causa NÃO era o z-index das
+   folhas (.section-leaves já estava em -1): era o contexto de
+   empilhamento. Cada .section tinha z-index: 1 e o .top tinha
+   z-index + isolation — ou seja, cada um criava o seu próprio
+   contexto, e dentro dele uma filha com z-index negativo pinta
+   ACIMA do fundo do próprio contexto, só atrás do texto solto.
+   Resultado: a folha passava visível por cima da área do título
+   (aparecia entre e ao redor das letras), por cima dos botões e
+   através de tudo que é translúcido — o fundo da seção tinha 90%
+   de opacidade e os cards/botões de vidro têm fundo translúcido
+   com desfoque, então a folha "atrás" continuava se enxergando
+   sobre eles, como uma mancha verde no card da Kelly.
+   A correção: as seções e o topo deixam de prender as folhas —
+   sem z-index próprio e sem isolation, a camada de folhas
+   (z-index: -1) desce para o contexto do <main>/da página e pinta
+   ATRÁS do fundo da seção e do fundo do topo. E esses fundos
+   agora são OPACOS, na mistura exata das cores de antes sobre o
+   fundo da página (claro #ebeadd = #eae9dbe6 sobre o creme; escuro
+   #26352b = #26362cf2 sobre o verde-escuro; o topo usa o próprio
+   --cream, igual ao fundo do body nos dois temas) — o visual não
+   muda, mas folha nenhuma se enxerga dentro das seções nem no
+   hero: título, card, texto e botão ficam sempre limpos, no
+   celular e no desktop, no claro e no escuro, em qualquer momento
+   da animação das folhas. As ramas e a bolha do hero NÃO mudam:
+   elas vivem fora das seções (margens e cantos do hero), atrás do
+   conteúdo como já estavam, e continuam visíveis só nas áreas
+   livres da página. O cabeçalho fixo não depende do z-index do
+   .top — ele tem o seu próprio (1000 no desktop, 60 no celular)
+   e continua flutuando por cima de tudo ao rolar. */
+.section { z-index: auto; }
+.top {
+  z-index: auto;
+  isolation: auto;
+  background: var(--cream);
+}
+
+/* ---------- Pacotes: fundo meio transparente (só este card) ----------
+   A pedido: só o card de Pacotes ganha fundo quase opaco com
+   transparência leve + desfoque, para a rama decorativa que está
+   atrás dele aparecer de leve, borrada, sem prejudicar a leitura.
+   O fundo continua 87% opaco nos dois temas (claro #ebeadd e
+   escuro #26352b, as mesmas cores das outras seções) — o texto,
+   o link e as pílulas ficam sobre essa base quase sólida e com o
+   backdrop-filter desfocando o que passa atrás, então a rama vira
+   só um véu suave no fundo do card e a legibilidade não muda.
+   Nenhuma outra seção é afetada: Cuidados e Procedimentos seguem
+   com o fundo opaco de antes. */
+.section.packages {
+  background: rgb(235 234 221 / .87);
+  -webkit-backdrop-filter: blur(10px) saturate(1.25);
+  backdrop-filter: blur(10px) saturate(1.25);
+}
+:root[data-tema="escuro"] .section.packages {
+  background: rgb(38 53 43 / .87);
 }
