@@ -428,9 +428,12 @@ a:focus-visible,
    foto por igual, sem sobra em branco entre a foto e a moldura e
    sem a moldura invadir a foto, no celular e no desktop (as
    porcentagens acompanham qualquer tamanho da foto). E a moldura
-   fica PARADA: sem a animação de balanço que ela tinha, porque o
-   balanço deslocava a moldura de um lado para o outro e ela nunca
-   estava de fato centralizada. */
+   tem um balanço bem leve: gira só ±1° em torno do CENTRO dela
+   (transform-origin: 50% 50%), nunca em torno da base — com ±1° o
+   deslocamento máximo nos cantos é de ~2–4 px, então a moldura
+   continua centralizada em volta da foto o tempo todo. O balanço
+   antigo (±2,4° em torno da base) deslocava o topo ~15 px e por
+   isso foi descartado. */
 .portrait-frame {
   position: absolute;
   top: -6%;
@@ -439,6 +442,8 @@ a:focus-visible,
   width: 121%;
   height: 111.8%;
   pointer-events: none;
+  transform-origin: 50% 50%;
+  animation: portrait-frame-sway 7s ease-in-out infinite alternate;
 }
 
 /* frase de apresentação da Kelly em vidro, DO LADO da foto —
@@ -690,6 +695,12 @@ main::after {
   to { transform: rotate(2.4deg); }
 }
 
+/* balanço suave e leve da moldura da foto: ±1° em torno do centro */
+@keyframes portrait-frame-sway {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1deg); }
+}
+
 /* margem negativa + padding dão respiro para o zoom e a sombra não serem cortados */
 .procedure-track {
   --n: 3;                                /* cartões inteiros visíveis */
@@ -753,21 +764,21 @@ main::after {
   background: linear-gradient(160deg, #a3bba6, #6f8f78);
 }
 
-/* imagem de cada procedimento: o desenho aparece inteiro, sem corte,
-   CENTRALIZADO e enquadrado na área da mídia do card — a imagem ocupa
-   a área inteira do card e o desenho (object-fit: contain) fica no
-   centro exato dela, com as margens iguais dos quatro lados; o fundo
-   verde pastel é o mesmo tom da própria arte (igual nas 8 imagens),
-   então as margens se misturam ao desenho sem emenda. Antes a imagem
-   tinha um respiro assimétrico (118px embaixo) que empurrava o
-   desenho para o alto e para um canto da área útil do card. */
+/* imagem de cada procedimento: o desenho PREENCHE todo o espaço
+   delimitado para ele no card (object-fit: cover, centralizado),
+   sem deixar espaço vazio em cima nem embaixo. Nos desenhos que
+   ocupam toda a altura do quadrado (Buço, Costas, Virilha) o cover
+   corta um pouco em cima/embaixo — é o custo de preencher o card,
+   e o assunto principal continua inteiro e legível. O fundo verde
+   pastel é o tom da própria arte (#c9dbc0), então não há emenda de tom onde o desenho não
+   cobre. */
 .procedure-photo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   background: #c9dbc0;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
 }
 
@@ -1068,7 +1079,6 @@ main::after {
   stroke-linejoin: round;
 }
 .social-link .instagram-dot { fill: currentColor; stroke: none; }
-.social-link:hover .social-copy { text-decoration: underline; text-underline-offset: 3px; }
 
 .social-copy {
   display: flex;
