@@ -263,16 +263,31 @@ a:focus-visible,
   line-height: 1.05;
   letter-spacing: -.03em;
 }
-/* frase de apresentação da Kelly: fora do h1 para não herdar o
-   max-width: 24ch do título (no mobile isso espremia a frase numa
-   coluna estreita, uma palavra por linha) */
+/* frase de apresentação da Kelly em vidro, no canto inferior direito
+   da foto: etiqueta sobre a imagem, por cima do retrato (ou da foto
+   real quando ela entrar no lugar do espaço reservado) */
 .hero-sub {
-  margin: -10px 0 0;
-  color: var(--ink);
-  font-size: clamp(15px, 1.6vw, 19px);
-  font-weight: 400;
-  line-height: 1.45;
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  max-width: 82%;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgb(255 255 255 / .52), rgb(255 255 255 / .18) 52%, rgb(145 165 140 / .38));
+  -webkit-backdrop-filter: blur(12px) saturate(1.5);
+  backdrop-filter: blur(12px) saturate(1.5);
+  box-shadow:
+    0 8px 22px rgb(49 88 68 / .22),
+    inset 0 1px 0 rgb(255 255 255 / .45);
+  color: var(--ink-on-sage);
+  font-size: clamp(12.5px, 1.4vw, 14px);
+  font-weight: 500;
+  line-height: 1.35;
   letter-spacing: 0;
+  text-align: left;
 }
 
 .hero-blob {
@@ -316,6 +331,7 @@ a:focus-visible,
 }
 
 .portrait {
+  position: relative;
   display: grid;
   flex: none;
   place-items: center;
@@ -446,6 +462,16 @@ main::after {
 .care-panels .care-card {
   min-height: 0;
   margin-top: clamp(12px, 1.6vw, 23px);
+}
+
+/* ao abrir, o painel desce animando de forma suave (vale para Pré e
+   Pós-epilação: é o mesmo componente) */
+@keyframes care-open {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.care-panels .care-card:not([hidden]) {
+  animation: care-open .5s var(--ease-silk);
 }
 
 .care-card,
@@ -982,7 +1008,7 @@ main::after {
      cabeçalho, então o h1 grande some por inteiro e a frase da Kelly
      ocupa a largura cheia do hero, em poucas linhas legíveis */
   .hero-title { display: none; }
-  .hero-sub { margin-top: 0; align-self: stretch; }
+  .hero-sub { right: 8px; bottom: 8px; padding: 8px 12px; }
   /* foto um pouco menor no celular, para não ocupar tanta tela */
   .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
