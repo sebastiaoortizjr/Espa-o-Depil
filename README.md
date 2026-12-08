@@ -4,13 +4,16 @@ Site institucional do **Espaço Depil**, estúdio de epilação da **Kelly Isabe
 
 Apresenta os cuidados pré e pós-epilação, os procedimentos com valores, os pacotes e os canais de contato — com agendamento direto pelo WhatsApp em cada procedimento.
 
-> Status: estrutura pronta. Falta preencher os dados da cliente antes de publicar — ver [Antes de publicar](#antes-de-publicar).
+> Status: site pronto para revisão da cliente. Contatos reais já estão nos links (WhatsApp e Instagram). Falta só a foto da Kelly — ver [Antes de publicar](#antes-de-publicar).
 
 ## Tecnologias
 
 - HTML, CSS e JavaScript puros — sem frameworks e sem dependências externas
 - Fonte Inter hospedada no próprio site (`fonts/`)
 - Layout responsivo: desktop 1440 px, tablet, celular 390 px e telas bem estreitas a partir de 160 px
+- Textos em primeira pessoa, na voz da Kelly — leitura suave e acolhedora
+- Cuidados opcionais: a visitante escolhe ver Pré-epilação ou Pós-epilação (nada aberto por padrão)
+- Painéis "Ver mais" em cada procedimento, menu com indicador deslizante, folhas por seção e zoom no procedimento ativo no celular
 
 ## Estrutura
 
@@ -55,17 +58,17 @@ O texto da seção Pacotes (`index.html`, `id="pacotes"`) precisa de revisão an
 
 ## Antes de publicar
 
-1. **WhatsApp:** em `script.js`, preencher `WHATSAPP_NUMBER` com 55 + DDD + número (só números). Vale para todos os botões.
-2. **Instagram:** trocar `https://instagram.com/` pelo perfil da cliente.
-3. **Foto da Kelly:** trocar o texto “Imagem da pessoa” pela tag `<img>` indicada no comentário do HTML.
+1. **WhatsApp:** pronto — +55 42 9942-7587 (`https://wa.me/554299427587`), com mensagem pronta por procedimento, nos pacotes e no rodapé.
+2. **Instagram:** pronto — https://www.instagram.com/espa_codepil
+3. **Foto da Kelly:** falta — trocar o texto “Imagem da pessoa” pela tag `<img>` indicada no comentário do HTML.
 4. **Procedimentos:** cada card usa a imagem enviada pelo cliente mostrando a área depilada (em `imagens/`, uma por procedimento) — sem foto real, por ser epilação.
-5. **Revisar** as descrições dos procedimentos e o texto da seção Pacotes.
+5. **Publicação:** o repositório é privado e o GitHub Pages não libera no plano gratuito enquanto privado. Só tornar público quando a Kelly aprovar — ver a nota no site.
 
 ## Velocidade das animações
 
-- `style.css` (`:root`): `--t-zoom` (zoom dos cards, links e setas), `--t-fade-out` e `--t-fade-in` (bolha do menu) e `--t-ui` (cores e detalhes). Aumente os valores para deixar mais lento.
-- `script.js` (`NAV_SPRING`): velocidade da bolha do menu. Quanto menor o `omega`, mais lento ela desliza. `zeta` 1 = sem balanço; menor que 1 = balança um pouco no final.
-- `script.js` (`animateValue`): duração da rolagem entre seções e do carrossel.
+- `style.css` (`:root`): `--t-zoom` (zoom dos cards, links e setas) e `--t-ui` (cores e detalhes). Aumente os valores para deixar mais lento.
+- `script.js` (`animateValue`): duração da rolagem entre seções e do carrossel (380–900 ms conforme a distância).
+- As animações decorativas (folhas, ramas) rodam iguais no desktop e no celular, por decisão de design da cliente — não há atalho de `prefers-reduced-motion` no site.
 
 ## Nome do procedimento
 
