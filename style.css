@@ -1574,13 +1574,6 @@ main::after {
   .care-toggle:hover { transform: scale(1.02); }
 }
 
-.pages-note{position:relative;z-index:1;max-width:1100px;margin:28px auto 40px;padding:22px 22px 18px;background:#17382a;color:#f4f1e6;border-radius:18px;line-height:1.6}
-.pages-note h2{margin:0 0 10px;font-size:20px;color:#fff}
-.pages-note p,.pages-note li{font-size:14.5px}
-.pages-note code{background:rgba(255,255,255,.14);padding:2px 6px;border-radius:6px}
-.pages-note a{color:#8fe3a8;text-decoration:underline}
-.pages-note .pn-badge{display:inline-block;background:#6fcf8f;color:#17382a;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
-
 /* ---------- correções só do celular ---------- */
 @media (max-width: 640px) {
   /* 1) nome uma só vez: no celular vale o "Espaço Depil" do cabeçalho.
