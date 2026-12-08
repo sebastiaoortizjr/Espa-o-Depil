@@ -28,12 +28,71 @@
   --t-ui: .35s;        /* cores, pontos e detalhes */
 }
 
+/* ---------- modo escuro (escolha do usuário, salva; claro é o padrão) ----------
+   Mesma paleta de cores do site, só mais escura: o creme vira verde
+   bem escuro, os textos verdes escuros viram claros, e as superfícies
+   claras (seções, cards, blob do hero) ganham o tom escuro equivalente.
+   O fundo pastel das fotos dos procedimentos não muda: é a cor da
+   própria arte dos desenhos. */
+:root[data-tema="escuro"] {
+  --cream: #1d2a22;
+  --sage: #6d8a74;
+  --sage-light: #2e4034;
+  --sage-dark: #a9c2ab;
+  --ink: #e9efe4;
+  --ink-on-sage: #eef3ea;
+  --line: rgb(233 239 228 / .18);
+  --leaf: #8fae97;
+  --price: #6fcf8f;
+  --shadow: 0 8px 24px rgb(0 0 0 / .45);
+}
+[data-tema="escuro"] .section { background: #24352acc; }
+[data-tema="escuro"] .procedure-card { background: #2b3d31; }
+[data-tema="escuro"] .procedure-card::before {
+  box-shadow:
+    inset 0 0 0 4px #2b3d31,
+    inset 0 0 0 5px rgb(169 194 171 / .4);
+}
+[data-tema="escuro"] .hero-blob { background: #2a3d30; }
+[data-tema="escuro"] main::after { background: #26382d; }
+[data-tema="escuro"] .portrait {
+  background: linear-gradient(145deg, #2c4033, #243528);
+  color: #9db3a2;
+}
+[data-tema="escuro"] .skip-link { background: #3d5a48; color: #f4f1e6; }
+[data-tema="escuro"] .nav-indicator { background: #496b57; }
+[data-tema="escuro"] .desktop-nav {
+  background: linear-gradient(135deg, rgb(255 255 255 / .12), rgb(255 255 255 / .05) 55%, rgb(145 165 140 / .12));
+}
+[data-tema="escuro"] .mobile-nav {
+  background: linear-gradient(145deg, rgb(38 56 45 / .92), rgb(38 56 45 / .8) 52%, rgb(73 107 87 / .5));
+}
+[data-tema="escuro"] .mobile-nav a[aria-current="true"] {
+  background: linear-gradient(135deg, rgb(73 107 87 / .6), rgb(73 107 87 / .4));
+}
+/* botão de cuidado selecionado (ou sugerido) no escuro: fundo sálvia
+   fechado com texto claro, para o destaque continuar legível */
+[data-tema="escuro"] .care-toggle[aria-expanded="true"],
+[data-tema="escuro"] .care-toggle.is-destaque {
+  border-color: rgb(169 194 171 / .6);
+  background: linear-gradient(135deg, rgb(73 107 87 / .85), rgb(73 107 87 / .65) 52%, rgb(61 90 72 / .8));
+  color: #f4f1e6;
+}
+/* Pós-epilação no escuro: mesmo destaque mais fraco que o do Pré */
+[data-tema="escuro"] #care-btn-pos[aria-expanded="true"] {
+  border-color: rgb(169 194 171 / .35);
+  background: linear-gradient(135deg, rgb(73 107 87 / .5), rgb(73 107 87 / .38) 52%, rgb(61 90 72 / .5));
+}
+
 /* ---------- base ---------- */
 * { box-sizing: border-box; }
 
 html {
   max-width: 100%;
-  scroll-padding-top: 16px;
+  /* âncora não some embaixo do cabeçalho fixo: o JS da rolagem suave
+     já lê esse valor do documento e compensa sozinho. Vale no mobile
+     e no desktop, porque o cabeçalho é fixo nos dois */
+  scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -100,14 +159,35 @@ a:focus-visible,
   overflow-x: clip;
 }
 
+/* cabeçalho acompanha a tela ao rolar (sticky) no mobile e no desktop,
+   igual ao do site da Thais: o nome fica à esquerda, o menu no meio
+   (desktop) / hambúrguer no canto (mobile) e o botão de claro/escuro
+   no canto, flutuando em cima enquanto a pessoa rola a página, no
+   claro e no escuro. O header é filho direto do body, então o sticky
+   vale na página inteira. Vidro translúcido com desfoque para o
+   conteúdo não aparecer através dele ao rolar */
 .site-header {
-  position: relative;
-  z-index: 10;
+  position: sticky;
+  top: 0;
+  /* sempre por cima de tudo ao rolar: nenhum card, seção ou elemento
+     decorativo do site passa de z-index 4, então 50 deixa o cabeçalho
+     (nome, menu e botão de tema) sempre visível e clicável no topo.
+     Só o skip-link (100, fora da tela, só aparece com teclado) fica
+     acima, como deve ser para acessibilidade */
+  z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: var(--header-h);
   padding: 12px clamp(20px, 2.8vw, 40px);
+  background: rgb(244 241 230 / .94);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 8px 24px rgb(82 107 77 / .12);
+}
+[data-tema="escuro"] .site-header {
+  background: rgb(29 42 34 / .94);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .4);
 }
 
 .brand {
@@ -178,6 +258,47 @@ a:focus-visible,
     opacity .3s ease;
 }
 .nav-indicator.ready { opacity: 1; }
+
+/* botões do topo (tema + hambúrguer) sempre juntos no canto direito:
+   o tema fica ao lado do menu, no mesmo grupo, no celular e no desktop */
+.header-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* botão lua/sol do modo claro/escuro, igual ao do site da Thais:
+   claro é o padrão (mostra a lua) e a escolha fica salva */
+.tema-toggle {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / .55);
+  border-radius: 12px;
+  background: var(--sage-light);
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color var(--t-ui) var(--ease-silk),
+    transform var(--t-zoom) var(--ease-silk);
+}
+.tema-toggle svg {
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tema-toggle .icon-sun { display: none; }
+[data-tema="escuro"] .tema-toggle .icon-moon { display: none; }
+[data-tema="escuro"] .tema-toggle .icon-sun { display: block; }
+.tema-toggle:active { transform: scale(.95); }
 
 /* menu mobile */
 .menu-toggle {
@@ -252,13 +373,16 @@ a:focus-visible,
   padding: 22px var(--hero-pad-x) 56px;
 }
 
-/* título do hero visível (antes era sr-only e não aparecia na tela):
-   headline grande com o subtítulo da Kelly abaixo */
+/* título do hero (H1): no desktop ele fica só para leitores de tela —
+   o nome "Espaço Depil" já está no canto do cabeçalho fixo, então o
+   título gigante duplicava e saiu da tela (ver o bloco min-width:
+   641px). No celular o h1 some por inteiro (display: none) e a marca
+   do cabeçalho assume */
 .hero-title {
   margin: 0;
   max-width: 24ch;
   color: var(--sage-dark);
-  font-size: clamp(34px, 6vw, 56px);
+  font-size: clamp(44px, 7.5vw, 76px);
   font-weight: 700;
   line-height: 1.05;
   letter-spacing: -.03em;
@@ -293,10 +417,17 @@ a:focus-visible,
   letter-spacing: 0;
   text-align: left;
 }
-.hero-glass strong {
+.hero-glass h2 {
+  /* subtítulo H2 da Kelly: no celular mantém exatamente o visual do
+     antigo <strong> (mesmo tamanho do card); no desktop fica maior,
+     ver o bloco min-width: 641px */
   display: block;
+  margin: 0;
+  font-size: inherit;
   font-weight: 700;
+  line-height: 1.35;
 }
+.hero-glass p { margin: 0; }
 
 .hero-blob {
   position: absolute;
@@ -321,8 +452,12 @@ a:focus-visible,
 }
 
 .hero-figure {
+  /* mesmo formato dos cards de procedimentos: retangular 4/5, com o
+     mesmo raio de borda dos cards (18px) — um só padrão no site todo.
+     A largura continua a atual do desktop; só a altura muda para a
+     proporção 4/5 dos cards (antes era 1.38, mais alta que a foto) */
   --pill-w: clamp(210px, 20.1vw, 290px);
-  --pill-h: calc(var(--pill-w) * 1.16);
+  --pill-h: calc(var(--pill-w) * 1.25);
   display: flex;
   flex: none;
   align-items: center;
@@ -347,7 +482,11 @@ a:focus-visible,
   height: var(--pill-h);
   overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  /* mesmo formato dos cards de procedimentos: retangular, cobrindo toda
+     a área, com o mesmo raio de borda dos cards (18px) — um só padrão
+     no site todo. Antes era uma pílula redonda e a moldura em aquarela
+     ficava flutuando ao redor da foto */
+  border-radius: 18px;
   background: linear-gradient(145deg, #eeecdf, #e7e5d6);
   color: #6f8269;
   font-size: 13px;
@@ -361,6 +500,26 @@ a:focus-visible,
   object-fit: cover;
 }
 
+/* moldura de aquarela ao redor do retrato da Kelly: a arte fica numa
+   camada própria sobre a foto (centro transparente, só as folhinhas,
+   a flor e os corações aparecem), sem cobrir o rosto dela e sem
+   atrapalhar o card de vidro ao lado; só a moldura balança com o
+   vento, a foto fica parada */
+.portrait-frame {
+  position: relative;
+  flex: none;
+  padding: 14px;
+}
+.portrait-frame-art {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: url("imagens/borda-kelly.webp") center / 100% 100% no-repeat;
+  transform-origin: 50% 100%;
+  animation: branch-sway 7s ease-in-out -1.2s infinite alternate;
+}
+
 /* ---------- conteúdo ---------- */
 main {
   position: relative;
@@ -372,7 +531,12 @@ main::after {
   position: absolute;
   bottom: 0;
   left: -140px;
-  z-index: 0;
+  /* atrás da rama do rodapé: antes a bolha (z-index 0, última na
+     ordem de pintura) cobria a rama, que só aparecia num fiapo no
+     canto do card de Pacotes. Com -1 a bolha continua visível como
+     fundo, mas a rama pinta por cima dela e aparece por trás do
+     card de Pacotes, que é meio transparente */
+  z-index: -1;
   width: 560px;
   height: 236px;
   border-radius: 0 70% 0 0 / 0 100% 0 0;
@@ -402,8 +566,27 @@ main::after {
   letter-spacing: -.02em;
 }
 
-/* cuidados — o conteúdo fica fechado: a pessoa aperta o botão do
-   cuidado que quer ver (pré ou pós) e pode fechar de novo */
+/* card de Pacotes meio transparente de propósito: a rama decorativa
+   do fim da página aparece de leve por trás do card, sem atrapalhar
+   a leitura — o fundo continua quase opaco (87%) e o desfoque
+   amacia a rama que passa atrás, então o texto segue totalmente
+   legível. Só o Pacotes: as outras seções continuam opacas. */
+.section.packages {
+  background: rgb(234 233 219 / .87);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+}
+[data-tema="escuro"] .section.packages {
+  background: rgb(36 53 42 / .87);
+}
+
+/* cuidados — o Pré-epilação já nasce destacado, mas com o painel
+   fechado: o cuidado antes da sessão é essencial e precisa atrair a
+   atenção primeiro, mas a pessoa é quem aperta para abrir. O destaque
+   é só visual (classe .is-destaque) e sai no primeiro toque, quando o
+   destaque passa a seguir o botão aberto. O Pós-epilação fica
+   disponível, sem destaque, para a cliente ver depois da sessão.
+   Um por vez: abrir um fecha o outro; apertar o mesmo botão fecha. */
 .care-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -449,22 +632,39 @@ main::after {
   stroke-linejoin: round;
   transition: transform .45s var(--ease-suave);
 }
-.care-toggle[aria-expanded="true"] {
-  /* selecionado: texto continua verde escuro e legível (nada de letra
-     branca sobre o vidro claro); a seleção é marcada pela borda mais
-     escura e pela sombra */
-  border-color: rgb(49 88 68 / .55);
-  background: linear-gradient(135deg, rgb(255 255 255 / .34), rgb(255 255 255 / .12) 52%, rgb(145 165 140 / .45));
+.care-toggle[aria-expanded="true"],
+.care-toggle.is-destaque {
+  /* selecionado (ou sugerido, ao entrar no site): cor mais forte e mais
+     escura que o outro botão, para o cuidado se destacar de cara — o
+     texto continua verde escuro e legível (nada de letra branca sobre
+     o vidro claro); a seleção é marcada pelo fundo sálvia mais
+     fechado, pela borda mais escura e pela sombra mais forte. A seta
+     só gira no botão realmente aberto (regra do svg abaixo) */
+  border-color: rgb(49 88 68 / .75);
+  background: linear-gradient(135deg, rgb(122 154 126 / .8), rgb(122 154 126 / .6) 52%, rgb(73 107 87 / .68));
   -webkit-backdrop-filter: blur(14px) saturate(1.5);
   backdrop-filter: blur(14px) saturate(1.5);
   box-shadow:
-    0 10px 26px rgb(49 88 68 / .28),
-    0 0 0 1px rgb(49 88 68 / .18),
+    0 12px 28px rgb(49 88 68 / .32),
+    0 0 0 1px rgb(49 88 68 / .22),
     inset 0 1px 0 rgb(255 255 255 / .5),
     inset 0 -1px 0 rgb(255 255 255 / .12);
   color: var(--ink-on-sage);
 }
 .care-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Pós-epilação selecionado: destaque mais fraco que o do Pré — a pessoa
+   precisa saber que está vendo o Pós e não o Pré, mas o Pré continua
+   sendo o destaque forte da seção (fundo sálvia mais claro, borda e
+   sombra mais suaves) */
+#care-btn-pos[aria-expanded="true"] {
+  border-color: rgb(49 88 68 / .45);
+  background: linear-gradient(135deg, rgb(122 154 126 / .45), rgb(122 154 126 / .32) 52%, rgb(73 107 87 / .38));
+  box-shadow:
+    0 8px 20px rgb(49 88 68 / .2),
+    0 0 0 1px rgb(49 88 68 / .12),
+    inset 0 1px 0 rgb(255 255 255 / .5),
+    inset 0 -1px 0 rgb(255 255 255 / .12);
+}
 .care-toggle:active { transform: scale(.98); }
 /* só o botão de Pós-epilação: o texto não pode quebrar — "a sessão"
    descia para a linha de baixo ao clicar (o texto tem 244px a 15px e o
@@ -484,6 +684,32 @@ main::after {
 }
 .care-panels .care-card:not([hidden]) {
   animation: care-open .5s var(--ease-silk);
+}
+
+/* ao fechar, o painel encolhe de forma suave e contínua até sumir:
+   altura, margem e preenchimento recolhem juntos por transição, e
+   o fade com o deslize para cima é feito por keyframes — a opacidade
+   NÃO pode ir por transição, porque ao tirar a animação de abertura
+   (care-fade, com fill) o valor dela some de repente e a transição
+   não pega; por keyframes o fade acontece de verdade. O JS fixa a
+   altura atual em estilo inline e anima até 0; a altura só sai do
+   layout quando a transição termina. A animação antiga (só opacity
+   e translateY) deixava o card ocupando a altura cheia durante o
+   fade e depois sumia de uma vez com o hidden — era esse o pulo
+   no fim do fechamento */
+@keyframes care-close {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-12px); }
+}
+.care-panels .care-card.is-closing:not([hidden]) {
+  animation: care-close .35s var(--ease-silk) forwards;
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    height .35s var(--ease-silk),
+    margin-top .35s var(--ease-silk),
+    padding-top .35s var(--ease-silk),
+    padding-bottom .35s var(--ease-silk);
 }
 
 .care-card,
@@ -558,11 +784,18 @@ main::after {
 .procedure-card::after { box-shadow: 0 6px 14px #3b5a4533; }
 
 /* procedimentos (carrossel) */
+/* A rama nasce DENTRO da seção de procedimentos, no canto superior
+   direito, e fica sempre ATRÁS do conteúdo: antes ela nascia 118px
+   acima da seção (top: -118px) com z-index 2, então pendia por cima
+   do card de Cuidados de cima e cobria a borda dele. Agora ela
+   começa no topo da própria seção (top: 0) com z-index 0, e o
+   conteúdo da seção (título, botões, painéis e carrossel) tem
+   z-index 1 — a rama aparece só no fundo, atrás de tudo. */
 .page-branch-right {
   position: absolute;
-  top: -118px;
+  top: 0;
   right: -40px;
-  z-index: 2;
+  z-index: 0;
   width: 104px;
   height: auto;
   pointer-events: none;
@@ -570,11 +803,24 @@ main::after {
   animation: branch-sway 7s ease-in-out infinite alternate;
 }
 
+/* conteúdo da seção sempre acima da rama decorativa */
+.section > h2,
+.section > .care-actions,
+.section > .care-panels,
+.section > .procedure-track {
+  position: relative;
+  z-index: 1;
+}
+
 /* balanço leve da rama, como folha ao vento */
 @keyframes branch-sway {
   from { transform: rotate(-2.4deg); }
   to { transform: rotate(2.4deg); }
 }
+
+/* (moldura botânica dos procedimentos removida a pedido: poluía
+   visualmente. Os cards voltam com a moldura antiga, agora só com
+   listras finas — ver .procedure-card::before) */
 
 /* margem negativa + padding dão respiro para o zoom e a sombra não serem cortados */
 .procedure-track {
@@ -613,13 +859,19 @@ main::after {
   position: absolute;
   inset: 0;
   z-index: 1;
-  /* moldura decorativa: nunca pode interceptar cliques — sem isso ela
-     ficava por cima da mídia e os botões "Ver mais" e de agendar do
-     card não recebiam o clique */
+  /* moldura clássica de quadro antigo: só duas listras finas em volta
+     do card, sem folhas nem ramas — simples e limpa. A linha externa
+     fica na borda do card e a interna a 5px dela, com o fundo do card
+     no meio. A moldura decorativa nunca pode interceptar cliques — sem
+     isso ela ficava por cima da mídia e os botões "Ver mais" e de
+     agendar do card não recebiam o clique */
   pointer-events: none;
-  background: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNjAgNDUwIiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPgogIDxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzkxYWQ5MSIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHZlY3Rvci1lZmZlY3Q9Im5vbi1zY2FsaW5nLXN0cm9rZSIgZD0iTTE4LjAgNi45IEwyMi43IDYuNiBMMjcuMyA1LjUgTDMyLjAgNC4yIEwzNi43IDMuNSBMNDEuNCAzLjYgTDQ2LjAgNC4yIEw1MC43IDQuNiBMNTUuNCA0LjYgTDYwLjEgNC4zIEw2NC43IDQuNSBMNjkuNCA1LjQgTDc0LjEgNi43IEw3OC44IDcuNSBMODMuNCA3LjUgTDg4LjEgNi43IEw5Mi44IDUuOCBMOTcuNSA1LjQgTDEwMi4xIDUuNiBMMTA2LjggNS44IEwxMTEuNSA1LjUgTDExNi4yIDQuOCBMMTIwLjggNC4yIEwxMjUuNSA0LjMgTDEzMC4yIDUuMyBMMTM0LjggNi41IEwxMzkuNSA3LjMgTDE0NC4yIDcuMiBMMTQ4LjkgNi42IEwxNTMuNSA2LjEgTDE1OC4yIDYuMSBMMTYyLjkgNi40IEwxNjcuNiA2LjMgTDE3Mi4yIDUuNCBMMTc2LjkgNC4yIEwxODEuNiAzLjIgTDE4Ni4zIDMuMiBMMTkwLjkgMy45IEwxOTUuNiA0LjkgTDIwMC4zIDUuNCBMMjA1LjAgNS4zIEwyMDkuNiA1LjEgTDIxNC4zIDUuNCBMMjE5LjAgNi4xIEwyMjMuNiA2LjkgTDIyOC4zIDYuOSBMMjMzLjAgNi4xIEwyMzcuNyA0LjkgTDI0Mi4zIDQuMSBMMjQ3LjAgNC4xIEwyNTEuNyA0LjcgTDI1Ni40IDUuMiBMMjYxLjAgNS4yIEwyNjUuNyA0LjkgTDI3MC40IDQuOSBMMjc1LjEgNS42IEwyNzkuNyA2LjkgTDI4NC40IDcuOSBMMjg5LjEgOC4wIEwyOTMuOCA3LjIgTDI5OC40IDYuMiBMMzAzLjEgNS42IEwzMDcuOCA1LjYgTDMxMi41IDUuNyBMMzE3LjEgNS41IEwzMjEuOCA0LjcgTDMyNi41IDMuOSBMMzMxLjEgMy43IEwzMzUuOCA0LjQgTDM0MC41IDUuNiBMMzQ0LjAgNi43IEwzNDYuOCA3LjcgTDM0OS42IDguOSBMMzUyLjEgMTAuOCBMMzUzLjYgMTMuNyBMMzU0LjAgMTYuOCBMMzU0LjAgMjAuOSBMMzU0LjYgMjUuNiBMMzU1LjcgMzAuMyBMMzU2LjcgMzUuMCBMMzU2LjkgMzkuNiBMMzU2LjIgNDQuMyBMMzU1LjEgNDkuMCBMMzU0LjQgNTMuNyBMMzU0LjMgNTguMyBMMzU0LjQgNjMuMCBMMzU0LjIgNjcuNyBMMzUzLjUgNzIuMyBMMzUyLjYgNzcuMCBMMzUyLjMgODEuNyBMMzUyLjkgODYuNCBMMzU0LjIgOTEuMCBMMzU1LjIgOTUuNyBMMzU1LjQgMTAwLjQgTDM1NS4wIDEwNS4xIEwzNTQuNiAxMDkuNyBMMzU0LjUgMTE0LjQgTDM1NC45IDExOS4xIEwzNTUuMiAxMjMuOCBMMzU0LjcgMTI4LjQgTDM1My43IDEzMy4xIEwzNTIuNiAxMzcuOCBMMzUyLjMgMTQyLjUgTDM1My4wIDE0Ny4xIEwzNTQuMCAxNTEuOCBMMzU0LjggMTU2LjUgTDM1NS4wIDE2MS4yIEwzNTQuOSAxNjUuOCBMMzU1LjAgMTcwLjUgTDM1NS43IDE3NS4yIEwzNTYuNSAxNzkuOCBMMzU2LjkgMTg0LjUgTDM1Ni4zIDE4OS4yIEwzNTUuMSAxOTMuOSBMMzU0LjAgMTk4LjUgTDM1My41IDIwMy4yIEwzNTMuOCAyMDcuOSBMMzU0LjMgMjEyLjYgTDM1NC4zIDIxNy4yIEwzNTMuOCAyMjEuOSBMMzUzLjUgMjI2LjYgTDM1My44IDIzMS4zIEwzNTQuOCAyMzUuOSBMMzU1LjkgMjQwLjYgTDM1Ni4zIDI0NS4zIEwzNTUuOCAyNTAuMCBMMzU0LjggMjU0LjYgTDM1NC4wIDI1OS4zIEwzNTMuOCAyNjQuMCBMMzU0LjAgMjY4LjYgTDM1My45IDI3My4zIEwzNTMuMyAyNzguMCBMMzUyLjUgMjgyLjcgTDM1Mi4xIDI4Ny4zIEwzNTIuNiAyOTIuMCBMMzUzLjggMjk2LjcgTDM1NS4xIDMwMS40IEwzNTUuNiAzMDYuMCBMMzU1LjUgMzEwLjcgTDM1NS4xIDMxNS40IEwzNTUuMCAzMjAuMSBMMzU1LjUgMzI0LjcgTDM1NS44IDMyOS40IEwzNTUuNiAzMzQuMSBMMzU0LjYgMzM4LjggTDM1My41IDM0My40IEwzNTIuOSAzNDguMSBMMzUzLjMgMzUyLjggTDM1NC4yIDM1Ny41IEwzNTUuMCAzNjIuMSBMMzU1LjIgMzY2LjggTDM1NS4wIDM3MS41IEwzNTQuOSAzNzYuMSBMMzU1LjQgMzgwLjggTDM1Ni4yIDM4NS41IEwzNTYuNyAzOTAuMiBMMzU2LjMgMzk0LjggTDM1NS4xIDM5OS41IEwzNTMuOCA0MDQuMiBMMzUzLjEgNDA4LjkgTDM1My4yIDQxMy41IEwzNTMuNiA0MTguMiBMMzUzLjcgNDIyLjkgTDM1My4zIDQyNy42IEwzNTIuOSA0MzIuMSBMMzUyLjcgNDM1LjAgTDM1Mi40IDQzOC4xIEwzNTEuMyA0NDEuNCBMMzQ4LjkgNDQ0LjIgTDM0NS41IDQ0NS4zIEwzNDIuMCA0NDUuMCBMMzM3LjMgNDQ0LjIgTDMzMi43IDQ0NC4wIEwzMjguMCA0NDQuMiBMMzIzLjMgNDQ0LjQgTDMxOC42IDQ0NC4wIEwzMTQuMCA0NDMuMiBMMzA5LjMgNDQyLjYgTDMwNC42IDQ0My4wIEwyOTkuOSA0NDQuMSBMMjk1LjMgNDQ1LjQgTDI5MC42IDQ0Ni4yIEwyODUuOSA0NDYuMSBMMjgxLjIgNDQ1LjcgTDI3Ni42IDQ0NS41IEwyNzEuOSA0NDUuOCBMMjY3LjIgNDQ2LjIgTDI2Mi41IDQ0Ni4wIEwyNTcuOSA0NDUuMSBMMjUzLjIgNDQzLjggTDI0OC41IDQ0Mi45IEwyNDMuOCA0NDIuOSBMMjM5LjIgNDQzLjcgTDIzNC41IDQ0NC40IEwyMjkuOCA0NDQuNyBMMjI1LjIgNDQ0LjQgTDIyMC41IDQ0NC4zIEwyMTUuOCA0NDQuNiBMMjExLjEgNDQ1LjQgTDIwNi41IDQ0Ni4wIEwyMDEuOCA0NDUuOSBMMTk3LjEgNDQ0LjkgTDE5Mi40IDQ0My42IEwxODcuOCA0NDIuOCBMMTgzLjEgNDQyLjggTDE3OC40IDQ0My4zIEwxNzMuNyA0NDMuNiBMMTY5LjEgNDQzLjQgTDE2NC40IDQ0My4wIEwxNTkuNyA0NDMuMSBMMTU1LjAgNDQ0LjAgTDE1MC40IDQ0NS4zIEwxNDUuNyA0NDYuMyBMMTQxLjAgNDQ2LjUgTDEzNi40IDQ0NS44IEwxMzEuNyA0NDUuMCBMMTI3LjAgNDQ0LjcgTDEyMi4zIDQ0NC45IEwxMTcuNyA0NDUuMSBMMTEzLjAgNDQ0LjcgTDEwOC4zIDQ0My45IEwxMDMuNiA0NDMuMSBMOTkuMCA0NDMuMSBMOTQuMyA0NDQuMCBMODkuNiA0NDUuMiBMODQuOSA0NDYuMCBMODAuMyA0NDYuMCBMNzUuNiA0NDUuNiBMNzAuOSA0NDUuMiBMNjYuMiA0NDUuMyBMNjEuNiA0NDUuNyBMNTYuOSA0NDUuNyBMNTIuMiA0NDQuOSBMNDcuNSA0NDMuNSBMNDIuOSA0NDIuNCBMMzguMiA0NDIuMiBMMzMuNSA0NDIuOCBMMjguOSA0NDMuNyBMMjQuMiA0NDQuMSBMMTkuNSA0NDQuMCBMMTUuOSA0NDMuNiBMMTIuOSA0NDMuMCBMOS43IDQ0Mi4wIEw2LjcgNDQwLjAgTDQuOCA0MzYuOSBMNC43IDQzMy4zIEw1LjggNDI5LjEgTDYuNyA0MjQuNCBMNi43IDQxOS43IEw2LjMgNDE1LjAgTDUuOSA0MTAuNCBMNi4wIDQwNS43IEw2LjQgNDAxLjAgTDYuNCAzOTYuMyBMNS43IDM5MS43IEw0LjUgMzg3LjAgTDMuMyAzODIuMyBMMy4wIDM3Ny43IEwzLjYgMzczLjAgTDQuNSAzNjguMyBMNS4xIDM2My42IEw1LjEgMzU5LjAgTDQuOSAzNTQuMyBMNS4yIDM0OS42IEw2LjEgMzQ0LjkgTDcuMSAzNDAuMyBMNy40IDMzNS42IEw2LjkgMzMwLjkgTDUuNyAzMjYuMiBMNC44IDMyMS42IEw0LjYgMzE2LjkgTDUuMCAzMTIuMiBMNS40IDMwNy41IEw1LjMgMzAyLjkgTDQuOSAyOTguMiBMNC43IDI5My41IEw1LjIgMjg4LjggTDYuNCAyODQuMiBMNy41IDI3OS41IEw3LjkgMjc0LjggTDcuMyAyNzAuMiBMNi40IDI2NS41IEw1LjggMjYwLjggTDUuNyAyNTYuMSBMNS44IDI1MS41IEw1LjYgMjQ2LjggTDQuNyAyNDIuMSBMMy43IDIzNy40IEwzLjIgMjMyLjggTDMuNyAyMjguMSBMNC44IDIyMy40IEw1LjkgMjE4LjcgTDYuMiAyMTQuMSBMNS45IDIwOS40IEw1LjUgMjA0LjcgTDUuNiAyMDAuMCBMNi4xIDE5NS40IEw2LjQgMTkwLjcgTDYuMCAxODYuMCBMNS4wIDE4MS40IEwzLjggMTc2LjcgTDMuNCAxNzIuMCBMMy45IDE2Ny4zIEw0LjggMTYyLjcgTDUuNSAxNTguMCBMNS42IDE1My4zIEw1LjUgMTQ4LjYgTDUuNyAxNDQuMCBMNi41IDEzOS4zIEw3LjUgMTM0LjYgTDguMCAxMjkuOSBMNy42IDEyNS4zIEw2LjUgMTIwLjYgTDUuMyAxMTUuOSBMNC45IDExMS4yIEw1LjAgMTA2LjYgTDUuNCAxMDEuOSBMNS4zIDk3LjIgTDQuNyA5Mi41IEw0LjMgODcuOSBMNC41IDgzLjIgTDUuNSA3OC41IEw2LjcgNzMuOSBMNy4zIDY5LjIgTDYuOSA2NC41IEw2LjAgNTkuOCBMNS4zIDU1LjIgTDUuMSA1MC41IEw1LjMgNDUuOCBMNS4yIDQxLjEgTDQuNiAzNi41IEwzLjYgMzEuOCBMMy4wIDI3LjEgTDMuMyAyMi40IEw0LjUgMTcuOCBMNi4xIDE0LjcgTDcuOSAxMi4xIEw5LjcgOS42IEwxMi4wIDcuNSBMMTQuOSA2LjQgTDE4LjAgNi42WiIvPgogIDxnIGZpbGw9IiM5MWFkOTEiIHN0cm9rZT0iIzkxYWQ5MSIgc3Ryb2tlLXdpZHRoPSIuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICAgICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjIuMCA2LjcpIHJvdGF0ZSgtMjguOCkiIGZpbGwtb3BhY2l0eT0iMC44OCI+PHBhdGggZD0iTTAgMEMxLjcgLTMuNCA2LjIgLTMuNCA5LjMgLTAuOUM2LjUgMS45IDIuMSAyLjEgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwLjkgMy42KSByb3RhdGUoNDMuMCkiIGZpbGwtb3BhY2l0eT0iMC45MiI+PHBhdGggZD0iTTAgMEMxLjkgLTIuOSA3LjEgLTIuNiAxMC44IDAuM0M3LjYgMi4wIDIuNCAxLjggMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQwLjkgMy42KSByb3RhdGUoLTI3LjUpIiBmaWxsLW9wYWNpdHk9IjAuOTEiPjxwYXRoIGQ9Ik0wIDBDMS40IC0yLjggNS4yIC0yLjkgNy45IC0wLjlDNS41IDEuOSAxLjcgMi4xIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NS4wIDQuNSkgcm90YXRlKC00My4xKSIgZmlsbC1vcGFjaXR5PSIwLjkyIj48cGF0aCBkPSJNMCAwQzEuNCAtMi4xIDUuMSAtMS44IDcuOCAwLjVDNS40IDEuOSAxLjcgMS43IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NS4wIDQuNSkgcm90YXRlKDQwLjkpIiBmaWxsLW9wYWNpdHk9IjAuODciPjxwYXRoIGQ9Ik0wIDBDMS42IC0zLjIgNi4wIC0yLjkgOS4xIC0wLjFDNi40IDMuMCAyLjAgMi45IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4NC4wIDcuNCkgcm90YXRlKC0zMy4zKSIgZmlsbC1vcGFjaXR5PSIwLjg2Ij48cGF0aCBkPSJNMCAwQzEuNyAtMi44IDYuMSAtMi4yIDkuMyAxLjFDNi41IDIuOCAyLjAgMi40IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTQuNiA1LjEpIHJvdGF0ZSgtMzAuOSkiIGZpbGwtb3BhY2l0eT0iMC44MiI+PHBhdGggZD0iTTAgMEMxLjUgLTMuNCA1LjUgLTMuMiA4LjQgLTAuMkM1LjkgMy4zIDEuOCAzLjIgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzOC42IDcuMikgcm90YXRlKDM2LjUpIiBmaWxsLW9wYWNpdHk9IjAuODUiPjxwYXRoIGQ9Ik0wIDBDMS42IC0zLjIgNS45IC0zLjMgOS4wIC0xLjJDNi4zIDEuNyAyLjAgMi4wIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNjQuNyA2LjQpIHJvdGF0ZSgtNDcuMCkiIGZpbGwtb3BhY2l0eT0iMC44OCI+PHBhdGggZD0iTTAgMEMxLjcgLTMuNSA2LjMgLTIuOSA5LjYgMS4wQzYuNyAyLjggMi4xIDIuNCAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTY0LjcgNi40KSByb3RhdGUoNDYuMSkiIGZpbGwtb3BhY2l0eT0iMC44MSI+PHBhdGggZD0iTTAgMEMxLjMgLTIuNyA0LjcgLTIuNyA3LjEgLTAuOEM1LjAgMS42IDEuNiAxLjcgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE5Mi4wIDQuMikgcm90YXRlKC0zNy45KSIgZmlsbC1vcGFjaXR5PSIwLjg2Ij48cGF0aCBkPSJNMCAwQzEuOSAtMi43IDcuMCAtMi45IDEwLjcgLTEuMUM3LjUgMS44IDIuMyAyLjAgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwOS4yIDUuMSkgcm90YXRlKDM0LjQpIiBmaWxsLW9wYWNpdHk9IjAuODMiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjUgNS43IC0yLjAgOC43IDEuMUM2LjEgMi44IDEuOSAyLjQgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIyNy4wIDcuMCkgcm90YXRlKC0yNi40KSIgZmlsbC1vcGFjaXR5PSIwLjkxIj48cGF0aCBkPSJNMCAwQzEuOSAtMi4zIDYuOCAtMi4zIDEwLjMgLTAuN0M3LjIgMS4zIDIuMyAxLjUgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MS44IDQuNykgcm90YXRlKDQ2LjcpIiBmaWxsLW9wYWNpdHk9IjAuOTgiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjkgNi4wIC0yLjUgOS4xIDAuNUM2LjMgMi4wIDIuMCAxLjggMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3OS4zIDYuNykgcm90YXRlKDM3LjgpIiBmaWxsLW9wYWNpdHk9IjAuODkiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjYgNS45IC0yLjcgOC45IC0wLjlDNi4yIDIuMyAyLjAgMi41IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyOTYuMCA2LjcpIHJvdGF0ZSgtNDMuMCkiIGZpbGwtb3BhY2l0eT0iMC44NCI+PHBhdGggZD0iTTAgMEMxLjYgLTMuNCA2LjAgLTMuMCA5LjEgMC4zQzYuNCAyLjMgMi4wIDIuMSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjk2LjAgNi43KSByb3RhdGUoMzcuMykiIGZpbGwtb3BhY2l0eT0iMC44MiI+PHBhdGggZD0iTTAgMEMxLjcgLTMuNCA2LjMgLTMuMSA5LjUgMC4zQzYuNyAyLjggMi4xIDIuNiAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzE4LjggNS4yKSByb3RhdGUoMzUuNCkiIGZpbGwtb3BhY2l0eT0iMC45NCI+PHBhdGggZD0iTTAgMEMxLjQgLTMuMSA1LjAgLTIuNyA3LjYgMC42QzUuMyAyLjcgMS43IDIuNCAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQyLjEgNi4wKSByb3RhdGUoLTQxLjYpIiBmaWxsLW9wYWNpdHk9IjEuMDAiPjxwYXRoIGQ9Ik0wIDBDMS40IC0yLjggNS4wIC0yLjkgNy42IC0xLjFDNS4zIDIuMCAxLjcgMi4yIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTQuMCAxOC42KSByb3RhdGUoMTQzLjIpIiBmaWxsLW9wYWNpdHk9IjAuOTMiPjxwYXRoIGQ9Ik0wIDBDMS41IC0yLjMgNS42IC0yLjEgOC40IDAuMUM1LjkgMS45IDEuOSAxLjggMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1Ni40IDQzLjQpIHJvdGF0ZSgzOS41KSIgZmlsbC1vcGFjaXR5PSIwLjgxIj48cGF0aCBkPSJNMCAwQzEuOCAtMi4zIDYuNiAtMi4xIDEwLjAgMC4xQzcuMCAxLjggMi4yIDEuNyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU0LjMgNTguOSkgcm90YXRlKDEyMS44KSIgZmlsbC1vcGFjaXR5PSIwLjg3Ij48cGF0aCBkPSJNMCAwQzEuNyAtMi41IDYuMiAtMi4wIDkuNCAwLjlDNi42IDIuNSAyLjEgMi4xIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTMuNyA4OS41KSByb3RhdGUoNTcuMikiIGZpbGwtb3BhY2l0eT0iMC45NyI+PHBhdGggZD0iTTAgMEMxLjQgLTIuMyA1LjEgLTIuMCA3LjggMC4zQzUuNSAyLjMgMS43IDIuMSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU0LjUgMTEyLjIpIHJvdGF0ZSgxMTguNSkiIGZpbGwtb3BhY2l0eT0iMC45MCI+PHBhdGggZD0iTTAgMEMxLjcgLTMuNCA2LjQgLTIuOCA5LjYgMC45QzYuNyAzLjMgMi4xIDIuOSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU0LjQgMTMwLjApIHJvdGF0ZSgxNDQuNCkiIGZpbGwtb3BhY2l0eT0iMC44MyI+PHBhdGggZD0iTTAgMEMxLjggLTIuNyA2LjUgLTIuMiA5LjkgMC44QzYuOSAyLjAgMi4yIDEuNyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU0LjQgMTMwLjApIHJvdGF0ZSgzNC4yKSIgZmlsbC1vcGFjaXR5PSIwLjkyIj48cGF0aCBkPSJNMCAwQzEuMyAtMi45IDQuNyAtMi43IDcuMSAtMC4xQzUuMCAyLjUgMS42IDIuNCAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU0LjYgMTU0LjUpIHJvdGF0ZSgxMjYuNSkiIGZpbGwtb3BhY2l0eT0iMC45MyI+PHBhdGggZD0iTTAgMEMxLjcgLTIuMiA2LjEgLTIuNCA5LjIgLTEuNEM2LjQgMS43IDIuMCAyLjEgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1Ni4yIDE3OC4wKSByb3RhdGUoMzcuOCkiIGZpbGwtb3BhY2l0eT0iMC44NSI+PHBhdGggZD0iTTAgMEMxLjkgLTIuMyA2LjggLTIuNCAxMC4zIC0wLjhDNy4yIDEuNCAyLjMgMS42IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTMuNiAyMDIuNCkgcm90YXRlKDE0MS4wKSIgZmlsbC1vcGFjaXR5PSIwLjk2Ij48cGF0aCBkPSJNMCAwQzEuMyAtMy4xIDQuOCAtMi42IDcuMiAwLjlDNS4xIDMuMCAxLjYgMi42IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTMuNSAyMjUuNikgcm90YXRlKDQ4LjMpIiBmaWxsLW9wYWNpdHk9IjAuOTYiPjxwYXRoIGQ9Ik0wIDBDMS4zIC0yLjcgNC43IC0yLjcgNy4xIC0wLjdDNS4wIDEuNCAxLjYgMS42IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTYuMyAyNDMuNCkgcm90YXRlKDExOS42KSIgZmlsbC1vcGFjaXR5PSIwLjk2Ij48cGF0aCBkPSJNMCAwQzEuMyAtMy4wIDQuOCAtMi44IDcuMiAwLjFDNS4xIDIuNSAxLjYgMi4zIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTQuMCAyNzIuNSkgcm90YXRlKDU1LjcpIiBmaWxsLW9wYWNpdHk9IjAuOTgiPjxwYXRoIGQ9Ik0wIDBDMS44IC0yLjggNi43IC0yLjUgMTAuMSAwLjJDNy4xIDIuNiAyLjIgMi40IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTMuMiAyOTQuNikgcm90YXRlKDUwLjQpIiBmaWxsLW9wYWNpdHk9IjAuOTgiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjcgNi4wIC0yLjEgOS4xIDEuM0M2LjQgMi44IDIuMCAyLjMgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1NS40IDMyNC43KSByb3RhdGUoMTQyLjgpIiBmaWxsLW9wYWNpdHk9IjAuODYiPjxwYXRoIGQ9Ik0wIDBDMS40IC0yLjcgNS4yIC0yLjUgNy44IC0wLjJDNS41IDIuMCAxLjcgMi4wIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTMuMCAzNTAuNCkgcm90YXRlKDEzNi4xKSIgZmlsbC1vcGFjaXR5PSIwLjkzIj48cGF0aCBkPSJNMCAwQzEuOCAtMy4zIDYuNyAtMy40IDEwLjEgLTEuMUM3LjEgMi42IDIuMiAyLjggMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1My4wIDM1MC40KSByb3RhdGUoNTkuNykiIGZpbGwtb3BhY2l0eT0iMC44OCI+PHBhdGggZD0iTTAgMEMxLjkgLTMuNSA3LjAgLTMuNSAxMC41IC0wLjlDNy40IDMuMSAyLjMgMy4yIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTQuOSAzNzMuMikgcm90YXRlKDUxLjEpIiBmaWxsLW9wYWNpdHk9IjAuOTQiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjUgNi4wIC0yLjYgOS4xIC0wLjlDNi4zIDEuNiAyLjAgMS44IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTQuOSAzNzMuMikgcm90YXRlKDExNi42KSIgZmlsbC1vcGFjaXR5PSIwLjkyIj48cGF0aCBkPSJNMCAwQzEuNyAtMi43IDYuMSAtMi45IDkuMiAtMS40QzYuNSAxLjYgMi4wIDEuOSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU1LjkgMzk2LjQpIHJvdGF0ZSgzNi40KSIgZmlsbC1vcGFjaXR5PSIwLjk4Ij48cGF0aCBkPSJNMCAwQzEuNCAtMy4zIDUuMiAtMy40IDcuOSAtMS4xQzUuNSAyLjEgMS43IDIuMyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzU1LjkgMzk2LjQpIHJvdGF0ZSgxMjEuNCkiIGZpbGwtb3BhY2l0eT0iMC45OSI+PHBhdGggZD0iTTAgMEMxLjggLTMuMiA2LjYgLTIuNiAxMC4wIDEuMUM3LjAgMy4yIDIuMiAyLjcgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDM1My41IDQxNy45KSByb3RhdGUoMTE4LjcpIiBmaWxsLW9wYWNpdHk9IjAuOTkiPjxwYXRoIGQ9Ik0wIDBDMS4zIC0zLjAgNC44IC0yLjggNy4yIC0wLjJDNS4xIDEuOSAxLjYgMS45IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNTIuMiA0MzkuMikgcm90YXRlKDE3Ni45KSIgZmlsbC1vcGFjaXR5PSIwLjkxIj48cGF0aCBkPSJNMCAwQzEuMyAtMy4zIDQuOCAtMy4xIDcuMyAtMC4xQzUuMSAyLjQgMS42IDIuMyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzUyLjIgNDM5LjIpIHJvdGF0ZSg3MS40KSIgZmlsbC1vcGFjaXR5PSIwLjgyIj48cGF0aCBkPSJNMCAwQzEuNSAtMi4yIDUuMyAtMi4wIDguMSAwLjFDNS43IDEuNiAxLjggMS41IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNDEuNiA0NDQuOSkgcm90YXRlKDEyNi4wKSIgZmlsbC1vcGFjaXR5PSIwLjkzIj48cGF0aCBkPSJNMCAwQzEuNyAtMi44IDYuMyAtMi44IDkuNSAtMC45QzYuNyAxLjkgMi4xIDIuMSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzQxLjYgNDQ0LjkpIHJvdGF0ZSgyMTQuMSkiIGZpbGwtb3BhY2l0eT0iMC45MCI+PHBhdGggZD0iTTAgMEMxLjggLTMuNSA2LjcgLTMuNyAxMC4yIC0xLjVDNy4yIDEuNyAyLjIgMi4xIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMTEuMCA0NDIuOCkgcm90YXRlKDIxOS40KSIgZmlsbC1vcGFjaXR5PSIwLjk4Ij48cGF0aCBkPSJNMCAwQzEuNyAtMy4wIDYuNCAtMi42IDkuNiAwLjVDNi43IDIuNiAyLjEgMi4zIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyODAuNSA0NDUuNikgcm90YXRlKDIzNS41KSIgZmlsbC1vcGFjaXR5PSIwLjg4Ij48cGF0aCBkPSJNMCAwQzEuNSAtMy4yIDUuNSAtMi44IDguNCAwLjZDNS45IDMuMCAxLjggMi43IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNTkuOSA0NDUuNikgcm90YXRlKDE1My42KSIgZmlsbC1vcGFjaXR5PSIwLjkzIj48cGF0aCBkPSJNMCAwQzEuNyAtMy4zIDYuMyAtMy4xIDkuNSAtMC4yQzYuNyAyLjEgMi4xIDIuMCAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjM4LjggNDQzLjcpIHJvdGF0ZSgyMjYuOCkiIGZpbGwtb3BhY2l0eT0iMC44NyI+PHBhdGggZD0iTTAgMEMxLjMgLTIuMyA0LjcgLTIuMyA3LjIgLTAuNUM1LjAgMS4zIDEuNiAxLjMgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIxOC41IDQ0NC4zKSByb3RhdGUoMjM1LjApIiBmaWxsLW9wYWNpdHk9IjAuODkiPjxwYXRoIGQ9Ik0wIDBDMS41IC0yLjUgNS40IC0yLjcgOC4yIC0xLjNDNS44IDEuNSAxLjggMS44IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTUuNSA0NDQuNCkgcm90YXRlKDEzMC43KSIgZmlsbC1vcGFjaXR5PSIwLjg4Ij48cGF0aCBkPSJNMCAwQzEuMyAtMy4yIDQuOSAtMy4yIDcuNCAtMC44QzUuMiAyLjUgMS42IDIuNiAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTc1LjcgNDQzLjUpIHJvdGF0ZSgxMjUuMykiIGZpbGwtb3BhY2l0eT0iMC45MiI+PHBhdGggZD0iTTAgMEMxLjkgLTIuMiA2LjkgLTEuNyAxMC40IDEuM0M3LjMgMi40IDIuMyAxLjkgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3NS43IDQ0My41KSByb3RhdGUoMjI4LjkpIiBmaWxsLW9wYWNpdHk9IjAuODMiPjxwYXRoIGQ9Ik0wIDBDMS44IC0yLjcgNi41IC0yLjcgOS45IC0wLjdDNi45IDIuMSAyLjIgMi4yIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNDcuNSA0NDYuMCkgcm90YXRlKDIzMC40KSIgZmlsbC1vcGFjaXR5PSIwLjk2Ij48cGF0aCBkPSJNMCAwQzEuNCAtMi44IDUuMCAtMi42IDcuNiAwLjBDNS4zIDIuNiAxLjcgMi41IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxMTkuMyA0NDUuMCkgcm90YXRlKDE1Mi43KSIgZmlsbC1vcGFjaXR5PSIwLjgxIj48cGF0aCBkPSJNMCAwQzEuNyAtMy40IDYuMyAtMy4zIDkuNSAtMC40QzYuNyAyLjYgMi4xIDIuNiAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTE5LjMgNDQ1LjApIHJvdGF0ZSgyMDYuNikiIGZpbGwtb3BhY2l0eT0iMC44MSI+PHBhdGggZD0iTTAgMEMxLjYgLTIuNCA2LjAgLTIuNCA5LjEgLTAuN0M2LjQgMS43IDIuMCAxLjggMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg5LjQgNDQ1LjMpIHJvdGF0ZSgxNTIuMCkiIGZpbGwtb3BhY2l0eT0iMC45NSI+PHBhdGggZD0iTTAgMEMxLjggLTIuNCA2LjYgLTIuNiA5LjkgLTEuNEM3LjAgMS4zIDIuMiAxLjYgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcxLjEgNDQ1LjIpIHJvdGF0ZSgyMTcuNSkiIGZpbGwtb3BhY2l0eT0iMC45MyI+PHBhdGggZD0iTTAgMEMxLjYgLTMuMCA1LjkgLTIuNiA4LjkgMC44QzYuMiAyLjggMi4wIDIuNSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTQuOCA0NDUuNCkgcm90YXRlKDEzNC41KSIgZmlsbC1vcGFjaXR5PSIwLjkwIj48cGF0aCBkPSJNMCAwQzEuOCAtMi45IDYuNCAtMy4wIDkuOCAtMS4xQzYuOCAyLjAgMi4xIDIuMiAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQuMyA0NDQuMSkgcm90YXRlKDEzMy43KSIgZmlsbC1vcGFjaXR5PSIwLjgyIj48cGF0aCBkPSJNMCAwQzEuNSAtMi44IDUuNCAtMi42IDguMiAtMC4xQzUuNyAyLjIgMS44IDIuMSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNC42IDQzNi4wKSByb3RhdGUoMjI0LjcpIiBmaWxsLW9wYWNpdHk9IjEuMDAiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjQgNS45IC0yLjYgOC45IC0xLjJDNi4yIDEuNiAyLjAgMS45IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LjkgNDA2LjQpIHJvdGF0ZSgzMjQuNCkiIGZpbGwtb3BhY2l0eT0iMC45OSI+PHBhdGggZD0iTTAgMEMxLjQgLTIuOSA1LjIgLTIuOSA3LjggLTAuOUM1LjUgMi4xIDEuNyAyLjIgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuMSAzODkuMikgcm90YXRlKDMxNy4xKSIgZmlsbC1vcGFjaXR5PSIwLjgwIj48cGF0aCBkPSJNMCAwQzEuNCAtMy4zIDUuMiAtMy4xIDcuOSAtMC4wQzUuNSAyLjEgMS43IDIuMCAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNC44IDM2Ni40KSByb3RhdGUoMzE3LjgpIiBmaWxsLW9wYWNpdHk9IjAuODYiPjxwYXRoIGQ9Ik0wIDBDMS42IC0yLjYgNS43IC0yLjcgOC43IC0xLjFDNi4xIDEuNiAxLjkgMS44IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LjkgMzQ2LjApIHJvdGF0ZSgzMjMuOCkiIGZpbGwtb3BhY2l0eT0iMC44OCI+PHBhdGggZD0iTTAgMEMxLjggLTMuNCA2LjUgLTMuMyA5LjkgLTAuN0M2LjkgMi40IDIuMiAyLjQgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuOSAzNDYuMCkgcm90YXRlKDIxNC4wKSIgZmlsbC1vcGFjaXR5PSIwLjgxIj48cGF0aCBkPSJNMCAwQzEuNyAtMi41IDYuMiAtMi40IDkuNCAtMC4yQzYuNSAxLjggMi4xIDEuNyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi41IDMyOS4zKSByb3RhdGUoMzAwLjUpIiBmaWxsLW9wYWNpdHk9IjAuOTYiPjxwYXRoIGQ9Ik0wIDBDMi4wIC0yLjcgNy4yIC0yLjYgMTAuOSAtMC42QzcuNiAyLjIgMi40IDIuMyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNS40IDMwNy41KSByb3RhdGUoMjI1LjEpIiBmaWxsLW9wYWNpdHk9IjAuODEiPjxwYXRoIGQ9Ik0wIDBDMS45IC0zLjQgNy4wIC0zLjEgMTAuNyAwLjJDNy41IDMuMSAyLjMgMi45IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3LjMgMjgwLjgpIHJvdGF0ZSgzMDAuMikiIGZpbGwtb3BhY2l0eT0iMC44MyI+PHBhdGggZD0iTTAgMEMxLjkgLTIuNyA2LjkgLTIuMSAxMC41IDEuNEM3LjMgMi43IDIuMyAyLjEgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuNyAyNTkuMSkgcm90YXRlKDMxOC4yKSIgZmlsbC1vcGFjaXR5PSIwLjkxIj48cGF0aCBkPSJNMCAwQzIuMCAtMi40IDcuMiAtMi4wIDEwLjkgMC41QzcuNiAxLjkgMi40IDEuNyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMy43IDIzNy44KSByb3RhdGUoMjQxLjcpIiBmaWxsLW9wYWNpdHk9IjAuODciPjxwYXRoIGQ9Ik0wIDBDMS42IC0zLjIgNS45IC0yLjkgOS4wIDAuMUM2LjMgMi42IDIuMCAyLjQgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDYuMCAyMTAuNykgcm90YXRlKDMwMS44KSIgZmlsbC1vcGFjaXR5PSIwLjg1Ij48cGF0aCBkPSJNMCAwQzEuMyAtMi41IDQuOSAtMi42IDcuNCAtMS4wQzUuMiAxLjUgMS42IDEuNyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi4wIDIxMC43KSByb3RhdGUoMjI2LjkpIiBmaWxsLW9wYWNpdHk9IjAuOTAiPjxwYXRoIGQ9Ik0wIDBDMS45IC0zLjEgNy4wIC0zLjAgMTAuNSAtMC4zQzcuNCAyLjMgMi4zIDIuMyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNi40IDE4OS42KSByb3RhdGUoMzEwLjkpIiBmaWxsLW9wYWNpdHk9IjAuOTYiPjxwYXRoIGQ9Ik0wIDBDMS43IC0yLjUgNi4xIC0yLjIgOS4zIDAuNkM2LjUgMi4zIDIuMCAyLjAgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUuMSAxNjEuMSkgcm90YXRlKDIzNi41KSIgZmlsbC1vcGFjaXR5PSIwLjk3Ij48cGF0aCBkPSJNMCAwQzEuNSAtMi43IDUuNyAtMi4xIDguNiAxLjJDNi4wIDIuOSAxLjkgMi40IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LjUgMTQ1LjcpIHJvdGF0ZSgyMjEuMSkiIGZpbGwtb3BhY2l0eT0iMC45OSI+PHBhdGggZD0iTTAgMEMxLjggLTMuNSA2LjcgLTMuMiAxMC4yIC0wLjBDNy4yIDIuMiAyLjIgMi4xIDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LjMgMTE1LjkpIHJvdGF0ZSgzMDMuNSkiIGZpbGwtb3BhY2l0eT0iMC45OSI+PHBhdGggZD0iTTAgMEMxLjMgLTIuMiA0LjkgLTIuMCA3LjQgMC4xQzUuMiAyLjAgMS42IDEuOSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNC40IDg5LjMpIHJvdGF0ZSgzMTkuMykiIGZpbGwtb3BhY2l0eT0iMC45NCI+PHBhdGggZD0iTTAgMEMxLjMgLTIuMiA0LjYgLTIuMCA3LjAgMC4yQzQuOSAxLjQgMS41IDEuMyAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNC40IDg5LjMpIHJvdGF0ZSgyMTUuMSkiIGZpbGwtb3BhY2l0eT0iMC44MiI+PHBhdGggZD0iTTAgMEMxLjcgLTIuOCA2LjMgLTIuNiA5LjUgLTAuMkM2LjcgMi41IDIuMSAyLjQgMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDcuMyA2OS41KSByb3RhdGUoMjM3LjMpIiBmaWxsLW9wYWNpdHk9IjAuOTkiPjxwYXRoIGQ9Ik0wIDBDMS43IC0yLjAgNi4yIC0yLjAgOS40IC0wLjZDNi42IDEuNCAyLjEgMS41IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1LjMgNDQuMikgcm90YXRlKDIzNy4wKSIgZmlsbC1vcGFjaXR5PSIwLjgwIj48cGF0aCBkPSJNMCAwQzEuNCAtMy40IDUuMyAtMy4wIDguMCAwLjVDNS42IDIuNyAxLjggMi40IDAgMFoiLz48L2c+CiAgICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzLjYgMjEuMikgcm90YXRlKDMwMi44KSIgZmlsbC1vcGFjaXR5PSIwLjk0Ij48cGF0aCBkPSJNMCAwQzEuNiAtMi42IDUuNyAtMi40IDguNyAtMC4wQzYuMSAyLjMgMS45IDIuMSAwIDBaIi8+PC9nPgogICAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMy42IDIxLjIpIHJvdGF0ZSgyMzMuMSkiIGZpbGwtb3BhY2l0eT0iMC44MSI+PHBhdGggZD0iTTAgMEMxLjUgLTIuMCA1LjcgLTIuMCA4LjYgLTAuNkM2LjAgMS43IDEuOSAxLjggMCAwWiIvPjwvZz4KICAgIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEyLjUgNy4zKSByb3RhdGUoMjgyLjEpIiBmaWxsLW9wYWNpdHk9IjAuOTkiPjxwYXRoIGQ9Ik0wIDBDMS40IC0yLjMgNS4yIC0xLjkgNy45IDAuN0M1LjUgMS45IDEuNyAxLjYgMCAwWiIvPjwvZz4KICA8L2c+CjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUb3hPR1JrT1RNMlpDMDROMlJoTFRRNFltSXRPRE0xTlMxaFpUSmxZamxtT0dFM01XVUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphTGExZWxDbnRGRUhrTklIMmJ2RkRhVUFBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEcGtOakk1WTJSaU5DMDVZV1U0TFRReE5HWXRPVEF4T0MwME0yUmtOemMzWkRKaE5EZHNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5Ob3NBY3E0VWFqQTQ3Z0trMERGR0ZBZGdBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2dxaGd0aE9FSlFNak12RVRaRm1Mc3FPZVB4cklmNEttWUtzU1BWZlJsS1V1a1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphRU1aN1ZQMkFPanBmTUNIWWFtemdXQUFBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTUFBQUFBQUFBQUFBQUFBQUFaR2hoYzJoWUlDa2ltRWdUdFdaQnpEa3p2L05LL0lxOUF5bDJ3OHlTbUJuenhIYUVCTHh3Wkc1aGJXVnVhblZ0WW1ZZ2JXRnVhV1psYzNScVpYaGpiSFZ6YVc5dWM0R2laWE4wWVhKMEdVQVdabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9qRTRaR1E1TXpaa0xUZzNaR0V0TkRoaVlpMDRNelUxTFdGbE1tVmlPV1k0WVRjeFpTOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09qSmhNRE5pT0RKbExUUTVOVGN0TkdNMlppMDVPREV5TFROallqVTBOelF4T1dNM01YSmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NDcUdDMkU0UWxBeU15OFJOa1dZdXlvNTQvR3NoL2dxWmdxeEk5VjlHVXBTNkpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnU2NuaWZjZ1BEcE5sc0NzUU1iMnpoNUJtZjhNWU01R0NNR2NPbzVLcXpxMmlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2czVU5LZG5WQ3R6dTE2SUx5MS9IcldXbGNCQUFVcml1bHBmN0lHeXMrUTJKMFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRS1NUdFlkOTJTZTI4R2N1a3JVN0JXdGNESDZsVHRLQThUcGJrbUNtMktCVjM5QndzRjAyRlNnem1qYWJQcjN1VUZkRnBlL3RYakNkdWlDZzlxRTJGdFk9PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PC9zdmc+Cg==") center / 100% 100% no-repeat;
+  border: 1px solid rgb(73 107 87 / .45);
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 4px #e3eadb,
+    inset 0 0 0 5px rgb(73 107 87 / .35);
   content: "";
-  pointer-events: none;
 }
 
 .procedure-media {
@@ -649,6 +901,7 @@ main::after {
 
 /* sombra que sobe de baixo para cima: dá contraste ao texto sobre qualquer foto */
 .media-info {
+  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
@@ -846,11 +1099,16 @@ main::after {
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
 /* ---------- ramas (decoração) ---------- */
+/* A rama do rodapé fica atrás das seções: antes ela tinha z-index 1
+   e vinha depois das seções no HTML, então os 48px dela que passavam
+   do respiro do fim da página entravam por cima do canto do card de
+   Pacotes. Com z-index 0 ela fica abaixo das seções (z-index 1) e
+   aparece só no respiro do fim da página, atrás de tudo. */
 .page-branch-bottom {
   position: absolute;
   bottom: 0;
   left: 0;
-  z-index: 1;
+  z-index: 0;
   width: 150px;
   height: 200px;
   pointer-events: none;
@@ -981,6 +1239,7 @@ main::after {
   .care-card:hover::after,
   .procedure-card:hover::after { opacity: 1; }
   .glass-btn:hover { background: linear-gradient(135deg, rgb(255 255 255 / .38), rgb(255 255 255 / .14) 52%, rgb(23 56 42 / .42)); transform: scale(1.08); }
+  .tema-toggle:hover { transform: scale(1.08); }
   .glass-btn:hover svg { transform: translate(2px, -2px); }
   .social-link:hover { transform: scale(1.05); }
   .carousel-arrow:hover:not(:disabled) { transform: scale(1.1); }
@@ -1024,8 +1283,12 @@ main::after {
      sem cobrir o retrato */
   .hero-figure { flex-wrap: wrap; }
   .hero-glass { flex: 1 1 100%; max-width: none; align-self: stretch; padding: 10px 14px; }
-  /* foto um pouco menor no celular, para não ocupar tanta tela */
-  .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); }
+  /* foto da Kelly no celular: centralizada e no tamanho antigo
+     (290×337 exibidos). A rama lateral empurrava a foto para o canto,
+     então ela some no mobile e a foto centraliza na tela; a moldura
+     em aquarela acompanha o novo tamanho */
+  .hero-figure { --pill-w: min(290px, calc(100vw - 60px)); --pill-h: calc(var(--pill-w) * 1.16); justify-content: center; }
+  .hero-branch { display: none; }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
 
   main { padding-bottom: 120px; }
@@ -1052,9 +1315,12 @@ main::after {
   .chips { flex-wrap: nowrap; gap: 10px; }
   .chip { flex: 1 1 0; min-width: 0; text-align: center; }
 
-  .page-branch-right { top: -76px; right: -12px; width: 72px; }
+  .page-branch-right { top: 0; right: -12px; width: 72px; }
   .procedure-photo { padding: 8px 10px 112px; }
-  .page-branch-bottom { width: 96px; height: 128px; }
+  /* a rama do rodapé sobe 90px no celular: as folhas de cima passam
+     por trás do canto inferior esquerdo do card de Pacotes, que é
+     meio transparente — a rama aparece de leve por trás do card */
+  .page-branch-bottom { width: 96px; height: 128px; bottom: 90px; }
 
   .footer { gap: 18px; padding: 28px 14px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
   /* WhatsApp e Instagram lado a lado no celular, na mesma linha */
@@ -1073,6 +1339,87 @@ main::after {
 
 @media (min-width: 641px) {
   .mobile-nav { display: none !important; }
+}
+
+/* ---------- desktop: cabeçalho fixo + título único ----------
+   O sticky e o vidro do cabeçalho já valem na base (mobile e desktop);
+   aqui só entram os ajustes próprios do desktop (min-width: 641px):
+   grade que centraliza o menu de verdade e marca oculta para não
+   duplicar o título. No celular o menu, a marca e o hero continuam
+   como estão, só que o cabeçalho agora também acompanha a rolagem. */
+@media (min-width: 641px) {
+  /* âncora não some embaixo do cabeçalho fixo: o JS da rolagem suave
+     já lê esse valor do documento e compensa sozinho */
+  html { scroll-padding-top: calc(var(--header-h) + 12px); }
+
+  /* cabeçalho acompanha a tela ao rolar (sticky): o menu fica em cima,
+     no meio, e o botão de claro/escuro no canto, flutuando — no claro
+     e no escuro. O header saiu do .top no HTML para o sticky valer na
+     página inteira (dentro do .top ele só grudaria durante o hero).
+     Grade 1fr/auto/1fr: o menu fica centralizado de verdade, sem
+     depender da largura da marca nem dos botões */
+  .site-header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    /* vidro flutuante: creme translúcido com desfoque, quase invisível
+       no topo e legível sobre o conteúdo ao rolar */
+    background: rgb(244 241 230 / .94);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 8px 24px rgb(82 107 77 / .12);
+  }
+  [data-tema="escuro"] .site-header {
+    background: rgb(29 42 34 / .94);
+    box-shadow: 0 8px 24px rgb(0 0 0 / .4);
+  }
+
+  /* o nome "Espaço Depil" volta no canto superior esquerdo do desktop,
+     menor para caber no cabeçalho, acompanhando a tela ao rolar junto
+     com o menu e o botão de tema, igual ao mobile. Só o nome: o
+     subtítulo pequeno ("Sou a Kelly Isabel...") some aqui porque ele
+     já está no H2 do card do hero */
+  .brand { font-size: 18px; }
+  .brand-name small { display: none; }
+
+  /* título gigante do hero fora da tela no desktop: o nome "Espaço
+     Depil" já está no canto do cabeçalho fixo, então o H1 duplicava.
+     Ele continua no HTML, só para leitores de tela — visualmente
+     escondido e fora do fluxo, sem ocupar espaço: a foto da Kelly e
+     o card sobem e ficam no lugar, sem o título enorme acima */
+  .hero-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .desktop-nav { grid-column: 2; justify-self: center; }
+  .header-actions { grid-column: 3; justify-self: end; margin-left: 0; }
+
+  /* subtítulo H2 da Kelly maior no desktop, mantendo a hierarquia
+     H1 (Espaço Depil) > H2 (Sou a Kelly Isabel, sua epiladora) */
+  .hero-glass h2 { font-size: clamp(19px, 2.2vw, 26px); line-height: 1.3; }
+
+  /* rodapé compacto no desktop: o main tinha 208px de respiro embaixo
+     só para caber a rama de 200px, e o rodapé somava mais 38px em cima
+     — os botões ficavam ~282px abaixo da última seção. A rama encolhe
+     para 90×120 e o respiro cai para 72px (a rama continua cabendo sem
+     invadir a seção), e o rodapé perde padding e folga interna.
+     A rama sobe 76px: as folhas de cima passam por trás do canto
+     inferior esquerdo do card de Pacotes, que é meio transparente —
+     a rama aparece de leve por trás do card, sem encostar no texto */
+  main { padding-bottom: 72px; }
+  main::after { width: 300px; height: 120px; }
+  .page-branch-bottom { width: 90px; height: 120px; bottom: 76px; }
+  .footer { gap: 14px; padding: 20px clamp(24px, 7vw, 100px) calc(20px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
 }
 
 @media (max-width: 380px) {
@@ -1094,12 +1441,14 @@ main::after {
   .brand { font-size: 16px; }
   .brand-name small { font-size: 8px; }
   .menu-toggle { width: 40px; height: 40px; }
+  /* o botão de tema acompanha o hambúrguer no mesmo tamanho */
+  .tema-toggle { width: 40px; height: 40px; }
   .mobile-nav { right: 8px; left: 8px; padding: 6px; }
   .mobile-nav a { padding: 11px 8px; font-size: 14px; }
 
   .hero { --hero-pad-x: 10px; padding: 10px 10px 24px; }
   .hero-figure { --pill-w: min(290px, calc((100vw - 18px) / 1.348)); gap: 6px; }
-  .portrait { font-size: 10px; }
+  .portrait { font-size: 10px; border-radius: 14px; }
   .hero-blob { top: -90px; right: -90px; width: 190px; }
 
   main { padding-bottom: 96px; }
@@ -1219,10 +1568,18 @@ main::after {
    scroll, a folha some da tela junto com a seção dela, como qualquer
    outro conteúdo da seção. A camada fica com z-index -1 dentro do
    contexto da seção, ou seja, sempre atrás de cards, textos e
-   botões, nunca por cima deles. */
+   botões, nunca por cima deles. Ela começa abaixo da faixa do título
+   (top: 64–104px): antes as folhas nasciam no topo da seção e uma
+   folha voando passava por cima das letras do título ("Cuidados",
+   "Pacotes") — atrás do texto na ordem de pintura, mas encostada
+   nas letras a ponto de parecer que cobria. Abaixo do título elas
+   voam só sobre o fundo da seção, atrás dos botões e dos cards. */
 .section-leaves {
   position: absolute;
-  inset: 0;
+  top: clamp(64px, 9vw, 104px);
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: -1;
   overflow: hidden;
   border-radius: inherit;
@@ -1232,7 +1589,10 @@ main::after {
   position: absolute;
   top: var(--top, 10%);
   width: var(--size, 18px);
-  opacity: var(--op, .5);
+  /* folhas mais apagadas (70% da opacidade original): são textura de
+     fundo, não podem parecer que cobrem texto quando passam atrás
+     de um parágrafo ou de um painel aberto */
+  opacity: calc(var(--op, .5) * .7);
   will-change: left, transform;
   animation: leaf-drift var(--dur, 22s) ease-in-out var(--delay, 0s) infinite alternate;
 }
@@ -1253,7 +1613,9 @@ main::after {
 @media (min-width: 641px) {
   .wind-leaf {
     width: calc(var(--size, 18px) * 2.1);
-    opacity: min(.85, calc(var(--op, .5) + .3));
+    /* no desktop também mais apagadas: antes chegavam a .85 de
+       opacidade e pareciam cobrir o texto quando passavam atrás dele */
+    opacity: min(.55, calc(var(--op, .5) + .1));
     filter: brightness(.78) saturate(1.35);
   }
 }

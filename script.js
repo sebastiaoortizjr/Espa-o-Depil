@@ -7,6 +7,39 @@
 
   const mobileQuery = window.matchMedia("(max-width: 640px)");
 
+  /* ---------- modo claro/escuro (claro é o padrão; escolha salva, não segue o sistema) ----------
+     Mesmo padrão do site da Thais: o tema salvo é lido e aplicado antes
+     da primeira pintura por tema.js; aqui o botão alterna, salva a
+     escolha e atualiza o rótulo, o ícone (lua/sol troca por CSS) e a
+     cor da barra do navegador. */
+  const temaToggle = document.getElementById("temaToggle");
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+
+  function aplicarTema(tema) {
+    const escuro = tema === "escuro";
+    document.documentElement.setAttribute("data-tema", escuro ? "escuro" : "claro");
+    if (themeColorMeta) themeColorMeta.setAttribute("content", escuro ? "#1d2a22" : "#f4f1e6");
+    if (temaToggle) {
+      temaToggle.setAttribute("aria-pressed", String(escuro));
+      temaToggle.setAttribute("aria-label", escuro ? "Ativar modo claro" : "Ativar modo escuro");
+    }
+  }
+
+  (function iniciarTema() {
+    let salvo = null;
+    try { salvo = localStorage.getItem("espaco-depil-tema"); } catch (e) {}
+    aplicarTema(salvo === "escuro" ? "escuro" : "claro");
+  })();
+
+  if (temaToggle) {
+    temaToggle.addEventListener("click", () => {
+      const escuro = document.documentElement.getAttribute("data-tema") === "escuro";
+      const novo = escuro ? "claro" : "escuro";
+      aplicarTema(novo);
+      try { localStorage.setItem("espaco-depil-tema", novo); } catch (e) {}
+    });
+  }
+
   /* ---------- animação com easing (rolagem fluida) ---------- */
   const ease = (t) => -(Math.cos(Math.PI * t) - 1) / 2; // seno suave: começa e termina devagar
 
@@ -184,8 +217,20 @@
   let sectionTops = [];
   let lastCurrent = "";
 
+  // topo de cada seção no documento, medido pela cadeia de offsetTop:
+  // getBoundingClientRect().top + scrollY falha para o #inicio, porque
+  // ele é o cabeçalho fixo (sticky) e o retângulo dele fica sempre em 0
   function measureSections() {
-    sectionTops = sectionEls.map((el) => (el ? el.getBoundingClientRect().top + window.scrollY : 0));
+    sectionTops = sectionEls.map((el) => {
+      if (!el) return 0;
+      let top = 0;
+      let node = el;
+      while (node) {
+        top += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return top;
+    });
   }
 
   function updateActiveLink() {
@@ -196,7 +241,13 @@
     if (atBottom) {
       current = sectionIds[sectionIds.length - 1];
     } else {
-      const line = window.innerHeight * 0.4;
+      // a linha de detecção fica logo abaixo do cabeçalho fixo (mesma
+      // folga da rolagem das âncoras): uma seção só vira a atual quando
+      // o topo dela chega embaixo do cabeçalho. Antes a linha era 40%
+      // da altura da tela, e como as seções são próximas ela marcava a
+      // próxima seção antes dela aparecer (Cuidados ainda no hero,
+      // Serviços com o Cuidados logo abaixo do cabeçalho).
+      const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
       sectionTops.forEach((top, index) => {
         if (top - window.scrollY <= line) current = sectionIds[index];
       });
@@ -443,28 +494,102 @@
     if (event.key === "Escape") cards.forEach((item) => setMore(item, false));
   });
 
-  /* ---------- Cuidados: fechados por padrão, a pessoa escolhe o que ver ---------- */
+  /* ---------- Cuidados: o Pré-epilação já nasce destacado, mas com o
+     painel fechado ----------
+     O cuidado antes da sessão é essencial e precisa atrair a atenção
+     primeiro, mas a pessoa é quem aperta para abrir: o destaque é só
+     visual (classe .is-destaque no botão) e some no primeiro toque,
+     quando o destaque passa a seguir o botão aberto. O Pós-epilação
+     fica disponível, sem destaque, para a cliente ver depois da
+     sessão. Um por vez: abrir um fecha o outro; apertar o mesmo
+     botão fecha. */
   const careToggles = [...document.querySelectorAll(".care-toggle")];
+  /* duração da transição de fechamento (igual ao .is-closing do CSS) */
+  const CARE_CLOSE_MS = 350;
 
-  function setCare(toggle, open) {
+  /* limpa o estado de um fechamento em andamento: cancela o timer,
+     tira a classe e os estilos inline do encolhimento */
+  function clearCareClose(panel) {
+    if (panel._careCloseTimer) {
+      clearTimeout(panel._careCloseTimer);
+      panel._careCloseTimer = null;
+    }
+    panel.classList.remove("is-closing");
+    panel.style.height = "";
+    panel.style.minHeight = "";
+    panel.style.marginTop = "";
+    panel.style.paddingTop = "";
+    panel.style.paddingBottom = "";
+    panel.style.opacity = "";
+    panel.style.overflow = "";
+  }
+
+  function setCare(toggle, open, animateClose = true) {
     const panel = document.getElementById(toggle.getAttribute("aria-controls"));
     if (!panel) return;
-    panel.hidden = !open;
+    /* cancela um fechamento em andamento (a pessoa reabriu antes de sumir) */
+    clearCareClose(panel);
+    if (open) {
+      panel.hidden = false;
+    } else if (!panel.hidden) {
+      if (animateClose) {
+        /* fecha suave e sem pulo: fixa a altura atual em estilo inline
+           (com min-height 0, senão o min-height do card travaria o
+           encolhimento) e anima altura, margem, preenchimento e
+           opacidade até 0 juntos — o painel só sai do layout quando
+           a transição termina, então nada some de repente no fim */
+        const cs = getComputedStyle(panel);
+        panel.style.height = panel.offsetHeight + "px";
+        panel.style.minHeight = "0px";
+        panel.style.marginTop = cs.marginTop;
+        panel.style.paddingTop = cs.paddingTop;
+        panel.style.paddingBottom = cs.paddingBottom;
+        panel.style.overflow = "hidden";
+        void panel.offsetHeight; /* força o reflow antes de animar */
+        panel.classList.add("is-closing");
+        panel.style.height = "0px";
+        panel.style.marginTop = "0px";
+        panel.style.paddingTop = "0px";
+        panel.style.paddingBottom = "0px";
+        panel.style.opacity = "0";
+        panel._careCloseTimer = setTimeout(() => {
+          panel._careCloseTimer = null;
+          panel.hidden = true;
+          clearCareClose(panel);
+        }, CARE_CLOSE_MS);
+      } else {
+        /* na troca de painel, o que sai some na hora e o novo entra animado */
+        panel.hidden = true;
+      }
+    }
     toggle.setAttribute("aria-expanded", String(open));
   }
 
   careToggles.forEach((toggle) => {
     toggle.addEventListener("click", () => {
       const panel = document.getElementById(toggle.getAttribute("aria-controls"));
-      const willOpen = panel ? panel.hidden : false;
+      /* um painel no meio do fechamento conta como fechado: apertar
+         de novo cancela o fechamento e reabre, em vez de fechar
+         de novo */
+      const willOpen = panel ? (panel.hidden || panel.classList.contains("is-closing")) : false;
+      /* o destaque de sugestão do Pré só vale ao entrar no site: no
+         primeiro toque ele sai e o destaque passa a seguir o botão
+         que estiver aberto (senão o Pré ficaria destacado para sempre,
+         até com o Pós aberto) */
+      careToggles.forEach((item) => item.classList.remove("is-destaque"));
       // um cuidado por vez: abrir um fecha o outro; apertar o mesmo botão fecha
-      careToggles.forEach((item) => setCare(item, false));
+      careToggles.forEach((item) => setCare(item, false, !willOpen));
       if (willOpen) setCare(toggle, true);
     });
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") careToggles.forEach((item) => setCare(item, false));
+    if (event.key === "Escape") {
+      careToggles.forEach((item) => {
+        item.classList.remove("is-destaque");
+        setCare(item, false);
+      });
+    }
   });
 
 })();
