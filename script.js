@@ -1,17 +1,10 @@
+
 (() => {
   "use strict";
 
-  // WhatsApp: coloque aqui o número com 55 + DDD, só números (ex.: "5543999999999").
-  // Ele é aplicado em todos os links do WhatsApp do site (botões dos procedimentos, pacotes e rodapé).
-  const WHATSAPP_NUMBER = "";
+  // WhatsApp da Kelly (+55 42 9942-7587) já está gravado direto nos links
+  // do site (botões dos procedimentos e rodapé), cada um com sua mensagem pronta.
 
-  if (/^\d{10,15}$/.test(WHATSAPP_NUMBER)) {
-    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
-      link.href = link.getAttribute("href").replace("https://wa.me/", `https://wa.me/${WHATSAPP_NUMBER}`);
-    });
-  }
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const mobileQuery = window.matchMedia("(max-width: 640px)");
 
   /* ---------- animação com easing (rolagem fluida) ---------- */
@@ -19,7 +12,7 @@
 
   function animateValue(from, to, apply, done) {
     const distance = Math.abs(to - from);
-    const duration = Math.min(2800, Math.max(1500, distance * 1.8));
+    const duration = Math.min(900, Math.max(380, distance * 0.55));
     let frame = 0;
     let cancelled = false;
     let start = null;
@@ -40,186 +33,60 @@
     };
   }
 
-  /* ---------- bolha líquida do menu (física de mola) ---------- */
-  // Cada borda da bolha é uma mola. A borda da frente avança primeiro, com um leve balanço;
-  // a de trás escorre depois, sem balanço. Isso dá o esticamento de água.
-  // Quanto MENOR o omega, mais LENTO. zeta 1 = sem balanço; menor que 1 = balança um pouco.
-  const NAV_SPRING = {
-    lead: { omega: 2.6, zeta: 0.8 },
-    trail: { omega: 1.7, zeta: 1.0 }
-  };
-
-  // lê --t-fade-out do CSS (ex.: "1.8s") para sincronizar o sumiço com a animação
-  function fadeOutMs() {
-    const raw = getComputedStyle(document.documentElement).getPropertyValue("--t-fade-out").trim();
-    const value = parseFloat(raw);
-    if (Number.isNaN(value)) return 1800;
-    return raw.endsWith("ms") ? value : value * 1000;
-  }
-
-  function createNavPill(nav) {
+  /* ---------- menu: indicador deslizante (mesmo padrão do site da Thais) ----------
+     Uma única bolha verde desliza de um item ao outro com a transição de
+     .78s do CSS. Ao passar o mouse ela acompanha o item; ao sair, volta
+     deslizando para a seção atual da página. */
+  function createNavIndicator(nav) {
+    if (!nav) return { sync() {}, appear() {} };
     const links = [...nav.querySelectorAll("a")];
-    const goo = document.createElement("span");
-    const pill = document.createElement("span");
-    goo.className = "nav-goo";
-    pill.className = "nav-pill";
-    goo.setAttribute("aria-hidden", "true");
-    goo.appendChild(pill);
-    nav.prepend(goo);
-
-    // l = esquerda, r = direita, t = topo, b = base (coordenadas dentro do menu)
-    const edges = {
-      l: { x: 0, v: 0, to: 0, omega: 1, zeta: 1 },
-      r: { x: 0, v: 0, to: 0, omega: 1, zeta: 1 },
-      t: { x: 0, v: 0, to: 0, omega: 1, zeta: 1 },
-      b: { x: 0, v: 0, to: 0, omega: 1, zeta: 1 }
-    };
-    const all = Object.values(edges);
+    const indicator = document.createElement("span");
+    indicator.className = "nav-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    nav.prepend(indicator);
 
     let hovered = null;
-    let placed = false;
-    let leaveTimer = 0;
-    let raf = 0;
-    let last = 0;
-
     const current = () => nav.querySelector('a[aria-current="true"]') || links[0];
 
-    function render() {
-      const width = Math.max(0, edges.r.x - edges.l.x);
-      const height = Math.max(0, edges.b.x - edges.t.x);
-      // transform fica na GPU; largura e altura só mudam em um elemento absoluto pequeno
-      pill.style.transform = `translate3d(${edges.l.x.toFixed(2)}px, ${edges.t.x.toFixed(2)}px, 0)`;
-      pill.style.width = `${width.toFixed(2)}px`;
-      pill.style.height = `${height.toFixed(2)}px`;
+    function place(link) {
+      if (!link || !link.offsetWidth) return;
+      indicator.style.width = `${link.offsetWidth}px`;
+      indicator.style.left = `${link.offsetLeft}px`;
+      links.forEach((item) => item.classList.toggle("is-active", item === link));
+      indicator.classList.add("ready");
     }
 
-    function stepEdge(edge, dt) {
-      const stiffness = edge.omega * edge.omega;
-      const damping = 2 * edge.zeta * edge.omega;
-      const substeps = 4;
-      const h = dt / substeps;
-      for (let i = 0; i < substeps; i += 1) {
-        edge.v += (-stiffness * (edge.x - edge.to) - damping * edge.v) * h;
-        edge.x += edge.v * h;
-      }
-    }
-
-    function frame(now) {
-      const dt = Math.min(0.034, (now - last) / 1000);
-      last = now;
-      let moving = false;
-      all.forEach((edge) => {
-        stepEdge(edge, dt);
-        if (Math.abs(edge.x - edge.to) > 0.04 || Math.abs(edge.v) > 0.04) moving = true;
-      });
-      if (!moving) all.forEach((edge) => { edge.x = edge.to; edge.v = 0; });
-      render();
-      raf = moving ? requestAnimationFrame(frame) : 0;
-    }
-
-    function kick() {
-      if (!raf) {
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      }
-    }
-
-    function snap() {
-      cancelAnimationFrame(raf);
-      raf = 0;
-      all.forEach((edge) => { edge.x = edge.to; edge.v = 0; });
-      render();
-    }
-
-    function place(link, animated) {
-      if (!link || !link.offsetWidth) return; // menu escondido: nada a medir
-      const to = {
-        l: link.offsetLeft,
-        r: link.offsetLeft + link.offsetWidth,
-        t: link.offsetTop,
-        b: link.offsetTop + link.offsetHeight
-      };
-      const forward = to.l > edges.l.to || to.t > edges.t.to;
-      const moved = to.l !== edges.l.to || to.t !== edges.t.to || to.r !== edges.r.to || to.b !== edges.b.to;
-
-      const lead = NAV_SPRING.lead;
-      const trail = NAV_SPRING.trail;
-      const leading = forward ? ["r", "b"] : ["l", "t"];
-      Object.keys(edges).forEach((key) => {
-        const spring = leading.includes(key) ? lead : trail;
-        edges[key].to = to[key];
-        edges[key].omega = spring.omega;
-        edges[key].zeta = spring.zeta;
-      });
-
-      links.forEach((item) => item.classList.toggle("is-lit", item === link));
-
-      if (!animated || !placed || reduceMotion.matches) snap();
-      else if (moved) kick();
-
-      goo.classList.add("ready");
-      placed = true;
-    }
-
-    function sync(animated = true) {
-      if (leaveTimer) return; // a bolha está sumindo: ela reaparece no item atual
-      place(hovered || current(), animated);
-    }
-
-    // aparece aos poucos, já no item atual
-    function appear() {
-      clearTimeout(leaveTimer);
-      leaveTimer = 0;
-      hovered = null;
-      goo.classList.add("no-fade", "is-fading");
-      place(current(), false);
-      void goo.offsetWidth;
-      goo.classList.remove("no-fade");
-      requestAnimationFrame(() => requestAnimationFrame(() => goo.classList.remove("is-fading")));
-    }
-
-    // some devagar e reaparece, também devagar, no item atual
-    function rest() {
-      hovered = null;
-      clearTimeout(leaveTimer);
-      goo.classList.add("is-fading");
-      leaveTimer = setTimeout(() => {
-        leaveTimer = 0;
-        goo.classList.add("no-fade");
-        place(current(), false);
-        void goo.offsetWidth;
-        goo.classList.remove("no-fade");
-        goo.classList.remove("is-fading");
-      }, fadeOutMs());
-    }
-
-    function enter(link) {
-      if (hovered === link && !leaveTimer) return;
-      clearTimeout(leaveTimer);
-      leaveTimer = 0;
-      hovered = link;
-      goo.classList.remove("is-fading");
-      place(link, true);
-    }
+    function sync() { place(hovered || current()); }
+    function appear() { place(current()); }
 
     nav.addEventListener("pointerover", (event) => {
       if (event.pointerType === "touch") return;
       const link = event.target.closest("a");
-      if (link && nav.contains(link)) enter(link);
+      if (link && nav.contains(link)) {
+        hovered = link;
+        place(link);
+      }
     });
 
     nav.addEventListener("pointerleave", (event) => {
       if (event.pointerType === "touch") return;
-      rest();
+      hovered = null;
+      place(current());
     });
 
     nav.addEventListener("focusin", (event) => {
       const link = event.target.closest("a");
-      if (link) enter(link);
+      if (link) {
+        hovered = link;
+        place(link);
+      }
     });
 
     nav.addEventListener("focusout", (event) => {
-      if (!nav.contains(event.relatedTarget)) rest();
+      if (!nav.contains(event.relatedTarget)) {
+        hovered = null;
+        place(current());
+      }
     });
 
     return { sync, appear };
@@ -228,8 +95,10 @@
   const desktopNav = document.querySelector(".desktop-nav");
   const mobileMenu = document.getElementById("mobileNav");
   const menuButton = document.getElementById("menuToggle");
-  const desktopPill = createNavPill(desktopNav);
-  const mobilePill = createNavPill(mobileMenu);
+  const desktopPill = createNavIndicator(desktopNav);
+  const mobilePill = { sync() {}, appear() {} };
+
+
 
   /* ---------- menu móvel ---------- */
   function setMenuOpen(isOpen) {
@@ -284,10 +153,7 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const top = Math.min(maxScroll, Math.max(0, target.getBoundingClientRect().top + window.scrollY - padding));
 
-    if (reduceMotion.matches) {
-      window.scrollTo(0, top);
-      return;
-    }
+    // sempre a mesma rolagem animada do celular, sem pulo instantâneo
     cancelPageScroll = animateValue(window.scrollY, top, (value) => window.scrollTo(0, value), () => {
       cancelPageScroll = null;
     });
@@ -449,6 +315,14 @@
 
     prevButton.disabled = active === 0;
     nextButton.disabled = active === stops.length - 1;
+
+    // no celular, o procedimento da posição atual ganha o zoom de destaque
+    // e o zoom passa para o próximo quando a posição muda; fora do celular,
+    // nenhum card fica destacado
+    const highlight = mobileQuery.matches ? active : -1;
+    cards.forEach((card, index) => {
+      card.classList.toggle("is-current", index === highlight);
+    });
   }
 
   function refresh() {
@@ -468,10 +342,7 @@
   function goTo(index) {
     const target = Math.max(0, Math.min(index, stops.length - 1));
     stopTrackScroll();
-    if (reduceMotion.matches) {
-      track.scrollLeft = stops[target];
-      return;
-    }
+    // sempre a mesma animação suave do celular, sem pulo instantâneo
     track.classList.add("is-animating");
     cancelTrackScroll = animateValue(track.scrollLeft, stops[target], (value) => {
       track.scrollLeft = value;
@@ -500,6 +371,7 @@
 
   track.addEventListener("pointerdown", (event) => {
     if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if (event.target.closest(".more-btn") || event.target.closest(".procedure-more")) return;
     stopTrackScroll();
     drag = { x: event.clientX, left: track.scrollLeft, startIndex: active, moved: false };
     track.setPointerCapture(event.pointerId);
@@ -540,4 +412,54 @@
   }
 
   refresh();
+
+  /* ---------- "Ver mais": descrição breve do procedimento (um painel por vez) ---------- */
+  function setMore(card, open) {
+    card.classList.toggle("aberto", open);
+    const btn = card.querySelector(".more-btn");
+    if (!btn) return;
+    btn.setAttribute("aria-expanded", String(open));
+    const label = btn.querySelector("span");
+    if (label) label.textContent = open ? "Ver menos" : "Ver mais";
+  }
+
+  document.querySelectorAll(".more-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = btn.closest(".procedure-card");
+      if (!card) return;
+      const open = !card.classList.contains("aberto");
+      cards.forEach((item) => setMore(item, false));
+      setMore(card, open);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") cards.forEach((item) => setMore(item, false));
+  });
+
+  /* ---------- Cuidados: fechados por padrão, a pessoa escolhe o que ver ---------- */
+  const careToggles = [...document.querySelectorAll(".care-toggle")];
+
+  function setCare(toggle, open) {
+    const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+    if (!panel) return;
+    panel.hidden = !open;
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  careToggles.forEach((toggle) => {
+    toggle.addEventListener("click", () => {
+      const panel = document.getElementById(toggle.getAttribute("aria-controls"));
+      const willOpen = panel ? panel.hidden : false;
+      // um cuidado por vez: abrir um fecha o outro; apertar o mesmo botão fecha
+      careToggles.forEach((item) => setCare(item, false));
+      if (willOpen) setCare(toggle, true);
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") careToggles.forEach((item) => setCare(item, false));
+  });
+
 })();
+
