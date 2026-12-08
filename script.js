@@ -237,6 +237,12 @@
       desktopPill.sync(false);
     });
   }
+  // realinha a pílula do menu quando tudo termina de carregar
+  // (fonte/imagens podem mudar a largura dos itens depois do primeiro sync)
+  window.addEventListener("load", () => {
+    measureSections();
+    desktopPill.sync(false);
+  });
 
   /* ---------- carrossel de procedimentos ---------- */
   const track = document.getElementById("procedureTrack");
