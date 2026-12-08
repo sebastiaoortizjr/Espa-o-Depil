@@ -504,7 +504,7 @@ main::after {
   height: auto;
   max-height: 100%;
   object-fit: contain;
-  background: #fff;
+  background: #cde8c8;
   border-radius: 16px;
   box-shadow: 0 6px 14px rgb(12 38 27 / .18);
 }
