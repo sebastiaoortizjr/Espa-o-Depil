@@ -424,15 +424,19 @@ main::after {
   transition: transform .45s var(--ease-suave);
 }
 .care-toggle[aria-expanded="true"] {
-  border-color: rgb(255 255 255 / .5);
-  background: linear-gradient(135deg, rgb(255 255 255 / .22), rgb(255 255 255 / .06) 52%, rgb(73 107 87 / .72));
+  /* selecionado: texto continua verde escuro e legível (nada de letra
+     branca sobre o vidro claro); a seleção é marcada pela borda mais
+     escura e pela sombra */
+  border-color: rgb(49 88 68 / .55);
+  background: linear-gradient(135deg, rgb(255 255 255 / .34), rgb(255 255 255 / .12) 52%, rgb(145 165 140 / .45));
   -webkit-backdrop-filter: blur(14px) saturate(1.5);
   backdrop-filter: blur(14px) saturate(1.5);
   box-shadow:
-    0 8px 22px rgb(49 88 68 / .22),
-    inset 0 1px 0 rgb(255 255 255 / .45),
+    0 10px 26px rgb(49 88 68 / .28),
+    0 0 0 1px rgb(49 88 68 / .18),
+    inset 0 1px 0 rgb(255 255 255 / .5),
     inset 0 -1px 0 rgb(255 255 255 / .12);
-  color: #fff;
+  color: var(--ink-on-sage);
 }
 .care-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .care-toggle:active { transform: scale(.98); }
@@ -972,6 +976,11 @@ main::after {
   .menu-toggle svg { width: 30px; height: 30px; }
 
   .hero { --hero-pad-x: 16px; padding: 14px 16px 36px; }
+  /* título duplicado no mobile: o nome "Espaço Depil" já está no
+     cabeçalho, então o título grande do hero some e fica só a linha
+     da Kelly ("eu sou a Kelly Isabel...") */
+  .hero-title-main { display: none; }
+  .hero-title small { margin-top: 0; }
   /* foto um pouco menor no celular, para não ocupar tanta tela */
   .hero-figure { --pill-w: min(246px, calc((100vw - 28px) / 1.348)); }
   .hero-blob { top: -120px; right: -120px; width: 280px; }
@@ -999,7 +1008,11 @@ main::after {
   .page-branch-bottom { width: 96px; height: 128px; }
 
   .footer { gap: 18px; padding: 28px 14px calc(22px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  .footer-social { gap: 12px; }
+  /* WhatsApp e Instagram lado a lado no celular, na mesma linha */
+  .footer-social { flex-wrap: nowrap; gap: 10px; }
+  .social-link { flex: 1 1 0; justify-content: center; }
+  /* folhas extras do mobile aparecem */
+  .leaf-mobile { display: block; }
   .footer-copy { font-size: 12.5px; padding: 0 8px; }
   .social-link { gap: 8px; min-width: 0; padding: 8px 12px; }
   .social-link svg { width: 28px; height: 28px; }
@@ -1072,7 +1085,7 @@ main::after {
   .page-branch-bottom { width: 70px; height: 93px; }
 
   .footer { gap: 14px; padding: 20px 8px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
-  .footer-social { flex-wrap: wrap; gap: 8px; }
+  .footer-social { flex-wrap: nowrap; gap: 8px; }
   .footer-copy { font-size: 11.5px; }
   .social-link { gap: 6px; }
   .social-link svg { width: 24px; height: 24px; }
@@ -1187,6 +1200,8 @@ main::after {
 @media (min-width: 641px) {
   .leaf-wide { display: block; }
 }
+/* folhas extras só no mobile: no desktop ficam escondidas */
+.leaf-mobile { display: none; }
 
 /* ---------- "Ver mais": painel com a descrição breve do procedimento ---------- */
 .more-btn {
