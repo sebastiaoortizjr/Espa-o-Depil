@@ -267,7 +267,13 @@ a:focus-visible,
    site da Thais) — nunca por cima dela: o card é um item do
    hero-figure, ao lado do retrato no desktop e abaixo dele no celular */
 .hero-glass {
-  flex: none;
+  /* base 320px mas pode encolher: entre 641 e 652px de viewport a soma
+     rama (73px) + retrato (210px) + gaps (20px) + card (320px) passa
+     ~12px da largura do hero e o card era cortado na borda direita
+     (o .top tem overflow-x: clip); com flex-shrink o card cede sem
+     mudar nada no desktop, onde há sobra */
+  flex: 0 1 320px;
+  min-width: 0;
   align-self: flex-end;
   max-width: 320px;
   margin: 0;
@@ -1073,6 +1079,11 @@ main::after {
   .social-copy small { display: none; }
   .footer { gap: 16px; }
   .footer-social { gap: 10px; }
+  /* só o botão de Pós-epilação: entre ~341 e ~349px de viewport o texto
+     (216px a 13.5px, medido na fonte Inter) não cabe nos ~213px livres
+     do botão e, como o span tem white-space: nowrap, ele estourava a
+     borda do botão; a 12.5px o texto tem 200px e cabe com folga */
+  #care-btn-pos { padding: 12px 12px; font-size: 12.5px; }
 }
 
 /* ---------- telas muito estreitas (relógios) ---------- */
